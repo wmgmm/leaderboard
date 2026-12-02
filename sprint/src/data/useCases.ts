@@ -16,6 +16,7 @@ export interface UseCase {
   examples: string[]; // up to three things the [bracket] could be
   note: string; // one line the person needs, such as a caveat; often empty
   upload?: { icon: 'photo' | 'file' | 'sheet' | 'mic'; text: string } | null; // a short "or upload this" hint
+  community?: true; // shared by a member of staff, added after review
 }
 
 export const useCases: UseCase[] = (prompts as unknown as Prompt[])
@@ -29,4 +30,5 @@ export const useCases: UseCase[] = (prompts as unknown as Prompt[])
     examples: p.examples,
     note: p.note,
     upload: p.upload,
+    ...(p.community ? { community: true as const } : {}),
   }));

@@ -99,10 +99,18 @@ h2 { font-size: 30px; line-height: 1.15; font-weight: 700; letter-spacing: -0.01
 .buzz[data-key="pleaser"] { background: #e3f8e9; color: #0f6f32; }
 .buzz[data-key="marmite"], .buzz[data-key="tough"], .buzz[data-key="unloved"] { background: var(--apple-bg-page); color: var(--apple-text-secondary); }
 .buzz[data-key="gem"] { background: #e5f1ff; color: var(--apple-blue-text); }
+.buzz.community-tag { background: #e5f1ff; color: var(--apple-blue-text); }
 .buzz.pop { animation: buzzPop 0.6s cubic-bezier(0.2, 0.9, 0.3, 1.4); }
 @keyframes buzzPop { from { transform: scale(0.4); opacity: 0; } to { transform: scale(1); opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .buzz.pop { animation: none; } }
 @media (max-width: 600px) { .buzz { display: table; margin: 4px 0 0; } }
+/* A phone row is tight (number, title, face, "View"): the community tag drops its second word
+   and shortens with "..." before it would push the row off the screen. */
+@media (max-width: 600px) {
+    .sum-title { min-width: 0; }
+    .buzz.community-tag { display: block; width: fit-content; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+    .community-tag .tag-rest { display: none; }
+}
 
 /* --- Prompt accordions (as workshop page) --- */
 .section-label { margin: 32px 0 6px; }

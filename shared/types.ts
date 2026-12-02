@@ -75,4 +75,13 @@ export interface Prompt {
   ready: boolean;
   why_not: string;
   turns: 'single' | 'multi';
+  /** True for a prompt a member of staff shared, added to the sprint after review. Tagged on the pages. */
+  community?: true;
 }
+
+/**
+ * The fixed tag a community prompt wears on the sprint card, the list page and the loved list:
+ * "Community prompt", cut to "Community" where a phone has no room for the second word.
+ */
+export const COMMUNITY_TAG_SHORT = '\u{1F4A1} Community';
+export const COMMUNITY_TAG_REST = ' prompt';

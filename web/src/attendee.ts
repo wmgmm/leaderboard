@@ -1,4 +1,5 @@
 import { buzzFor, pickUnloved } from '../../shared/buzz';
+import { COMMUNITY_TAG_REST, COMMUNITY_TAG_SHORT } from '../../shared/types';
 import type { Board, Prompt, ReactionKind, SessionInfo } from '../../shared/types';
 import { Offline, deliver, keepDelivering, waitingVotes } from '../../shared/client';
 import { copyText, el, getBoard, getMyVotes, getPrompts, getSession, promptBody } from './api';
@@ -164,7 +165,7 @@ function showSession(session: SessionInfo, prompts: Prompt[], mine: Record<strin
     const details = el('details', {},
       el('summary', {},
         el('span', { class: 'ex-num' }, ('0' + (i + 1)).slice(-2)),
-        el('span', { class: 'sum-title' }, prompt.title, buzzTag),
+        el('span', { class: 'sum-title' }, prompt.title, prompt.community ? el('span', { class: 'buzz community-tag' }, COMMUNITY_TAG_SHORT, el('span', { class: 'tag-rest' }, COMMUNITY_TAG_REST)) : '', buzzTag),
         badge),
       el('div', { class: 'details-content' },
         describe(prompt),

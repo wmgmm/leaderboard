@@ -116,11 +116,11 @@
   ]
  },
  "p14": {
-  "about": "Turn a rambling voice note into a short, clear email.",
+  "about": "Speak your thoughts and get a short, clear email back.",
   "try": [],
   "upload": {
    "icon": "mic",
-   "text": "Click the microphone (Start Dictation) and speak"
+   "text": "Click the microphone to start dictation, say what you want to send, then click it again to stop"
   }
  },
  "p15": {

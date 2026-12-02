@@ -46,3 +46,17 @@ describe('pickUnloved', () => {
   });
   it('copes with fewer unloved prompts than tags', () => expect(pickUnloved(['p01'], 0)).toEqual(['p01']));
 });
+
+// A community prompt is an extra prompt (x id) flagged true; nothing else carries the field.
+import { readFileSync } from 'node:fs';
+describe('community flag in web/prompts.json', () => {
+  const prompts: { id: string; ready: boolean; community?: unknown }[] = JSON.parse(readFileSync('web/prompts.json', 'utf8'));
+  it('is only ever true, and only on a ready extra prompt', () => {
+    for (const p of prompts) {
+      if (!('community' in p)) continue;
+      expect(p.community).toBe(true);
+      expect(p.id).toMatch(/^x\d+$/);
+      expect(p.ready).toBe(true);
+    }
+  });
+});

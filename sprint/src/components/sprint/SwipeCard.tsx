@@ -2,6 +2,7 @@ import { useState, useEffect, useLayoutEffect, useRef } from 'react';
 import { motion, useMotionValue, useReducedMotion, useTransform, animate } from 'framer-motion';
 import { useDrag } from '@use-gesture/react';
 import { buzzFor, pickUnloved } from '../../../../shared/buzz';
+import { COMMUNITY_TAG_REST, COMMUNITY_TAG_SHORT } from '../../../../shared/types';
 import type { ReactionKind } from '../../../../shared/types';
 import { FACES } from '../../../../web/src/faces';
 import { useAppStore } from '../../store/useAppStore';
@@ -217,13 +218,25 @@ export function SwipeCard() {
           className="absolute inset-0 rounded-2xl p-5 md:p-8 [@media(max-height:46em)]:p-5 flex flex-col overflow-hidden cursor-grab active:cursor-grabbing"
         >
           {/* Section, and how it is doing in the room */}
-          <div className="flex items-center justify-between gap-2 mb-3 shrink-0 [@media(max-height:36em)]:hidden">
-            <span
-              className="text-xs font-semibold px-2.5 py-1 rounded-full"
-              style={{ background: `${catColor}18`, color: 'var(--text-primary)', border: `1px solid ${catColor}66` }}
-            >
-              {card.cat}
-            </span>
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-3 shrink-0 [@media(max-height:36em)]:hidden">
+            {/* The section and, for a prompt staff shared, its tag: together on the left. On a
+                narrow phone the tag is just "Community", and the live tag drops to a second line. */}
+            <div className="flex flex-wrap items-center gap-2">
+              <span
+                className="text-xs font-semibold px-2.5 py-1 rounded-full whitespace-nowrap"
+                style={{ background: `${catColor}18`, color: 'var(--text-primary)', border: `1px solid ${catColor}66` }}
+              >
+                {card.cat}
+              </span>
+              {card.community && (
+                <span
+                  className="community-tag text-xs font-bold px-2.5 py-1 rounded-full whitespace-nowrap"
+                  style={{ background: '#e5f1ff', color: 'var(--apple-blue-dark)' }}
+                >
+                  {COMMUNITY_TAG_SHORT}<span className="max-sm:hidden">{COMMUNITY_TAG_REST}</span>
+                </span>
+              )}
+            </div>
             <div className="flex items-center gap-1.5">
               {tag && (
                 <span

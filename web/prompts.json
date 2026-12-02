@@ -347,7 +347,7 @@
  },
  {
   "id": "p14",
-  "title": "Voice Note to Email",
+  "title": "Dictation to Email",
   "category": "Write and rewrite",
   "application": "Application: Talk it out, then let Copilot tidy it up. Try dictating into your phone and pasting the result.",
   "prompts": [
@@ -361,12 +361,12 @@
   "ready": true,
   "why_not": "",
   "turns": "single",
-  "about": "Turn a rambling voice note into a short, clear email.",
+  "about": "Speak your thoughts and get a short, clear email back.",
   "examples": [],
   "note": "",
   "upload": {
    "icon": "mic",
-   "text": "Click the microphone (Start Dictation) and speak"
+   "text": "Click the microphone to start dictation, say what you want to send, then click it again to stop"
   },
   "emoji": "🎙️"
  },
@@ -1695,6 +1695,36 @@
    "text": "Or upload a meeting transcript"
   },
   "emoji": "🗂️"
+ },
+ {
+  "id": "x30",
+  "title": "Document to FAQ",
+  "category": "Organise information",
+  "application": "",
+  "prompts": [
+   {
+    "html_id": "x30",
+    "label": "",
+    "text": "Turn [the policy I've uploaded] into an FAQ. Write the eight questions a reader is most likely to ask, each with a short answer in plain English. Use only what it says, and note the section each answer comes from. Then list two questions a reader might ask that it does not answer."
+   }
+  ],
+  "tip": "",
+  "ready": true,
+  "why_not": "",
+  "turns": "single",
+  "source": "Matt, 12 Nov 2026",
+  "about": "Turn a document, PDF or web page into questions and answers.",
+  "examples": [
+   "this web page (paste the link)",
+   "the PDF guide I've uploaded",
+   "our event joining instructions"
+  ],
+  "note": "Check each answer against the original before you share it.",
+  "upload": {
+   "icon": "file",
+   "text": "Or upload the document"
+  },
+  "emoji": "🙋"
  },
  {
   "id": "p54",

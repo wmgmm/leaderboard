@@ -7,6 +7,7 @@ import { copyText } from '../../../../web/src/api';
 import { ExportButton } from '../shared/ExportButton';
 import { PromptText } from '../shared/PromptText';
 import { CHART_URL, TRY_IT_URL } from '../../lib/session';
+import { COMMUNITY_TAG_REST, COMMUNITY_TAG_SHORT } from '../../../../shared/types';
 
 export function SprintResults() {
   const { savedCases, votes, initSprint, sharedInSprint } = useAppStore();
@@ -88,7 +89,7 @@ export function SprintResults() {
               <details key={uc.id}>
                 <summary>
                   <span className="ex-num">{i + 1}</span>
-                  <span className="sum-title">{uc.title}</span>
+                  <span className="sum-title">{uc.title}{uc.community && <span className="community-tag">{COMMUNITY_TAG_SHORT}<span className="tag-rest">{COMMUNITY_TAG_REST}</span></span>}</span>
                   <span className="verdict-badge" aria-hidden="true">😀</span>
                 </summary>
                 <div className="details-content">

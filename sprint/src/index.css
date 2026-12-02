@@ -143,6 +143,13 @@ button, a, input, [role="button"] {
 .loved-card summary:focus-visible { outline: 3px solid var(--apple-blue); outline-offset: 2px; }
 .loved-card summary::-webkit-details-marker { display: none; }
 .loved-card .sum-title { flex: 1; }
+/* As the list page's tag: a prompt a member of staff shared */
+.loved-card .community-tag { display: inline-block; margin-left: 10px; padding: 3px 10px; border-radius: 980px; font-size: 12px; font-weight: 700; white-space: nowrap; vertical-align: middle; background: #e5f1ff; color: var(--apple-blue-dark); }
+@media (max-width: 600px) {
+  .loved-card .sum-title { min-width: 0; }
+  .loved-card .community-tag { display: block; width: fit-content; max-width: 100%; overflow: hidden; text-overflow: ellipsis; margin: 4px 0 0; }
+  .loved-card .community-tag .tag-rest { display: none; }
+}
 .loved-card .ex-num {
   display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; flex-shrink: 0;
   color: var(--text-secondary); font-size: 12px; font-weight: 600; border: 1px solid #e5e7eb; border-radius: 999px;

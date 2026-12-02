@@ -80,6 +80,7 @@ TITLE_FIXES = {
     'sourced-briefing': ('Sourced Briefing', 'Briefing with Sources'),
     'bank-dual-fact-check': ('Grounded vs General', "Web Search vs Copilot's Memory"),
     'interview-me': ('Let It Interview You', 'Let AI Interview You'),  # Matt's wording, 2026-11-10
+    'bank-voice-note': ('Voice Note to Email', 'Dictation to Email'),  # Matt's wording, 2026-12-02
 }
 # 2026-11-10, proofread before going live. Mostly the bracket rule again (words outside
 # the bracket that only fit the example inside it), plus a missing full stop, a Welsh
@@ -183,6 +184,11 @@ for extra in json.loads((ROOT / 'content' / 'extra-prompts.json').read_text(enco
         'ready': True, 'why_not': '', 'turns': 'single', 'source': extra['source'],
         'about': extra['about'], 'examples': extra['try'], 'note': extra.get('note', ''), 'upload': extra.get('upload'),
     })
+    # A prompt a member of staff shared, refined and added here once Matt approved it: the
+    # pages tag it "Community prompt". Only ever true, so other prompts carry no such field.
+    if 'community' in extra:
+        assert extra['community'] is True, 'community must be true or absent: %s' % extra['id']
+        prompts[-1]['community'] = True
 assert len({p['id'] for p in prompts}) == len(prompts), 'duplicate prompt id'
 
 # Matt, 11 Nov 2026: the workshop is for all staff in any organisation (admin, research,
