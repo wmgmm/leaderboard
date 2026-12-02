@@ -139,9 +139,9 @@
   "id": "x12",
   "category": "Learn and explain",
   "source": "sprint 5",
-  "title": "How Do I Do That?",
+  "title": "How Do I Do This?",
   "text": "Give me step-by-step instructions to [set up an out-of-office reply in Outlook]. Name the exact menus and buttons, and suggest one shortcut.",
-  "about": "Get step-by-step instructions for any app.",
+  "about": "Get the exact steps for any app.",
   "try": [
    "freeze the top row in Excel",
    "schedule a Teams meeting for a group",
@@ -185,9 +185,9 @@
   "id": "x15",
   "category": "Data and code",
   "source": "sprint 21",
-  "title": "Build a Tiny Web Page",
+  "title": "Make a Web Page",
   "text": "Build a single-file web page that [counts down the days to my next holiday]. I'm not a developer: give me the complete code and tell me exactly how to open it.",
-  "about": "Build a small working web page without knowing any code.",
+  "about": "No code needed. Describe it, AI builds it.",
   "try": [
    "shows a random lunch idea when I click a button",
    "works out how many days until Friday",
@@ -214,9 +214,9 @@
   "id": "x17",
   "category": "Data and code",
   "source": "sprint 113",
-  "title": "Made-Up Test Data",
+  "title": "Fake Data to Practise On",
   "text": "Make a table of 10 made-up [customers with a name, email, region and amount spent] for testing. Make them look realistic but clearly fake: use @example.com for any email.",
-  "about": "Get realistic made-up data for testing.",
+  "about": "Get fake data, so you never use real data.",
   "try": [
    "library books with a title, author and due date",
    "job applicants with a name, role and interview date",
@@ -227,9 +227,9 @@
   "id": "x18",
   "category": "Data and code",
   "source": "sprint 118",
-  "title": "Pull Details Out of a Mess",
+  "title": "Contacts into a Table",
   "text": "Pull the name, email and phone number of each person out of this text and put them in a table: [Hi, it's Sam Example here, you can get me on 029 2018 0123 or sam@example.com. My colleague Alex Sample is on alex@example.com.] Write \"Not given\" where something is missing.",
-  "about": "Pull names, emails and phone numbers out of messy text.",
+  "about": "Turn messy text into a neat contact list.",
   "try": [
    "a made-up email signature",
    "made-up notes from a phone call"
@@ -240,9 +240,9 @@
   "id": "x19",
   "category": "Data and code",
   "source": "sprint 123",
-  "title": "Spot the Odd One Out",
+  "title": "Spot the Mistakes",
   "text": "Flag anything that looks odd in this list and say why: [Expense claims: Train £42.50, Lunch £8.20, Train £42.50, Taxi £18, Lunch £820, Parking £6].",
-  "about": "Find the entries in a list that don't look right.",
+  "about": "Find odd figures and repeats in a list.",
   "try": [
    "a column of your own figures",
    "a list of dates",
@@ -300,9 +300,9 @@
   "id": "x23",
   "category": "Learn and explain",
   "source": "Matt, 11 Nov 2026 (role prompting)",
-  "title": "Socratic Tutor",
+  "title": "AI Asks, You Learn",
   "text": "Act as a Socratic tutor. I want to understand [how compound interest works]. Don't explain it or give me the answer. Ask me one question at a time, wait for my reply, and build on what I say. If I get stuck twice, give me a hint, not the answer. When I type DONE, tell me what I now understand and what to look at next.",
-  "about": "Learn a topic by being asked questions, not told the answers. Type DONE when you've had enough.",
+  "about": "AI asks questions until you work it out. Type DONE to stop.",
   "try": [
    "what a pivot table does",
    "how AI chatbots choose the next word",
@@ -327,9 +327,9 @@
   "id": "x25",
   "category": "Data and code",
   "source": "Matt, 11 Nov 2026",
-  "title": "Learn SQL on Your Own Tables",
+  "title": "Practise SQL",
   "text": "Act as a patient SQL tutor. Here is my table: [orders(order_id, customer_name, order_date, region, amount)]. Set me five practice questions on it, easiest first, one at a time. Wait for my query each time. Then say what is right, fix what is wrong, and explain the correct query clause by clause.",
-  "about": "Practise SQL on your own table, with feedback on every query.",
+  "about": "AI sets SQL tasks on your table and marks them.",
   "try": [
    "staff(staff_id, name, department, start_date)",
    "a CREATE TABLE statement of your own"

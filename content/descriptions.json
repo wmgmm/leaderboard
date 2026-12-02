@@ -57,7 +57,7 @@
   ]
  },
  "p08": {
-  "about": "See how four different readers would take your message.",
+  "about": "See how four people will read your message.",
   "try": [
    "an announcement",
    "a newsletter item",
@@ -169,7 +169,7 @@
   ]
  },
  "p23": {
-  "about": "See what a change gains and what it costs, side by side.",
+  "about": "See who a change helps and who it hurts.",
   "try": [
    "closing the office on Fridays",
    "moving all forms online",
@@ -237,7 +237,7 @@
   "note": "Answer it, then type \"next question\" to keep going."
  },
  "p30": {
-  "about": "Get weighted criteria for comparing options or suppliers.",
+  "about": "Get a fair way to compare choices.",
   "try": [
    "a new HR system",
    "a catering supplier",
@@ -315,7 +315,7 @@
   }
  },
  "p42": {
-  "about": "Turn rough project notes into a log of risks and issues.",
+  "about": "Turn project notes into a list of risks.",
   "try": [
    "your own project notes",
    "notes from a kick-off meeting"
@@ -338,7 +338,7 @@
   ]
  },
  "p45": {
-  "about": "Find the vague wording in a brief, with clearer rewrites.",
+  "about": "Find words people could get wrong, and fix them.",
   "try": [
    "a paragraph from a brief",
    "a job advert",
@@ -363,7 +363,7 @@
   }
  },
  "p47": {
-  "about": "Sort survey comments into themes, in a fixed layout.",
+  "about": "Sort feedback into themes and ideas.",
   "try": [
    "survey comments",
    "feedback from an event",

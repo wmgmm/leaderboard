@@ -52,7 +52,7 @@ FIXES = {
     'bank-analogy': [('text', ' using an analogy about filing cabinets and bank vaults.',
                       ' using an everyday analogy.')],
     # 2026-11-10: "RAID" means nothing to most staff, so the title says what you get.
-    'bank-raid': [('title', 'RAID Log from Rough Notes', 'Risk Log from Rough Notes')],
+    'bank-raid': [('title', 'RAID Log from Rough Notes', 'Notes into a Risk List')],
     # 2026-11-10: "Grounded" and "General" meant nothing even to Matt. Say what each answer is.
     'bank-dual-fact-check': [('text',
         ' First, using only sources you can link to, labelled "Grounded". Second, from your general knowledge without searching, labelled "General". Then list where the two answers disagree.',
@@ -69,17 +69,20 @@ TITLE_FIXES = {
     'translate-flag': ('Translate and Flag', 'Translate and Flag What to Check'),
     'name-it': ('Name It', 'Ten Names for Anything'),
     'pre-mortem-quick': ('Pre-mortem', 'Pre-mortem: Why Might It Fail?'),
-    'bank-trade-off': ('Trade-off Table', 'What We Gain, What It Costs'),
+    'bank-trade-off': ('Trade-off Table', 'Who Loses Out?'),
     'bank-stakeholder-persona': ('Stakeholder Persona', 'See It Through Their Eyes'),
     'bank-risk-audit': ('Risk Prioritisation Audit', 'Which Claims to Check First'),
     'bank-socratic': ('One Question at a Time', 'The One Question That Matters'),
-    'bank-criteria': ('Weighted Criteria', 'How Should We Judge the Options?'),
+    'bank-criteria': ('Weighted Criteria', 'Score Your Options'),
     'three-levels': ('Three Levels', 'Explain It at Three Levels'),
     'bank-negative-constraints': ('Negative Constraints', 'Tell It What Not to Do'),
-    'bank-exact-format': ('Exact Format', 'Lock the Output Format'),
+    'bank-exact-format': ('Exact Format', 'Comments into Themes'),
     'sourced-briefing': ('Sourced Briefing', 'Briefing with Sources'),
     'bank-dual-fact-check': ('Grounded vs General', "Web Search vs Copilot's Memory"),
     'interview-me': ('Let It Interview You', 'Let AI Interview You'),  # Matt's wording, 2026-11-10
+    # 2026-12-02, Matt: shorter titles with a lower reading level for the weakest prompts.
+    'bank-ambiguity': ('Spot the Vague Bits', 'Find Unclear Words'),
+    'how-will-this-land': ('How Will This Land?', 'How Will It Land?'),
     'bank-voice-note': ('Voice Note to Email', 'Dictation to Email'),  # Matt's wording, 2026-12-02
 }
 # 2026-11-10, proofread before going live. Mostly the bracket rule again (words outside

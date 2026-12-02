@@ -183,7 +183,7 @@
  },
  {
   "id": "p08",
-  "title": "How Will This Land?",
+  "title": "How Will It Land?",
   "category": "Write and rewrite",
   "application": "Application: See your message through four different readers before you hit send. Which announcement would you like to test?",
   "prompts": [
@@ -197,7 +197,7 @@
   "ready": true,
   "why_not": "",
   "turns": "single",
-  "about": "See how four different readers would take your message.",
+  "about": "See how four people will read your message.",
   "examples": [
    "an announcement",
    "a newsletter item",
@@ -629,7 +629,7 @@
  },
  {
   "id": "p23",
-  "title": "What We Gain, What It Costs",
+  "title": "Who Loses Out?",
   "category": "Think it through",
   "application": "Application: Force a straight comparison with no hedging. Which change in your organisation has winners and losers?",
   "prompts": [
@@ -643,7 +643,7 @@
   "ready": true,
   "why_not": "",
   "turns": "single",
-  "about": "See what a change gains and what it costs, side by side.",
+  "about": "See who a change helps and who it hurts.",
   "examples": [
    "closing the office on Fridays",
    "moving all forms online",
@@ -819,7 +819,7 @@
  },
  {
   "id": "p30",
-  "title": "How Should We Judge the Options?",
+  "title": "Score Your Options",
   "category": "Think it through",
   "application": "Application: Agree how you'll judge the options before you look at them. Which purchase or supplier choice is coming up?",
   "prompts": [
@@ -833,7 +833,7 @@
   "ready": true,
   "why_not": "",
   "turns": "single",
-  "about": "Get weighted criteria for comparing options or suppliers.",
+  "about": "Get a fair way to compare choices.",
   "examples": [
    "a new HR system",
    "a catering supplier",
@@ -1227,7 +1227,7 @@
  },
  {
   "id": "x12",
-  "title": "How Do I Do That?",
+  "title": "How Do I Do This?",
   "category": "Learn and explain",
   "application": "",
   "prompts": [
@@ -1242,7 +1242,7 @@
   "why_not": "",
   "turns": "single",
   "source": "sprint 5",
-  "about": "Get step-by-step instructions for any app.",
+  "about": "Get the exact steps for any app.",
   "examples": [
    "freeze the top row in Excel",
    "schedule a Teams meeting for a group",
@@ -1314,7 +1314,7 @@
  },
  {
   "id": "x23",
-  "title": "Socratic Tutor",
+  "title": "AI Asks, You Learn",
   "category": "Learn and explain",
   "application": "",
   "prompts": [
@@ -1329,7 +1329,7 @@
   "why_not": "",
   "turns": "single",
   "source": "Matt, 11 Nov 2026 (role prompting)",
-  "about": "Learn a topic by being asked questions, not told the answers. Type DONE when you've had enough.",
+  "about": "AI asks questions until you work it out. Type DONE to stop.",
   "examples": [
    "what a pivot table does",
    "how AI chatbots choose the next word",
@@ -1370,7 +1370,7 @@
  },
  {
   "id": "p42",
-  "title": "Risk Log from Rough Notes",
+  "title": "Notes into a Risk List",
   "category": "Organise information",
   "application": "Application: Turn scribbled project notes into a proper Risks, Assumptions, Issues and Dependencies log. Which project lives only in someone's notebook?",
   "prompts": [
@@ -1384,7 +1384,7 @@
   "ready": true,
   "why_not": "",
   "turns": "single",
-  "about": "Turn rough project notes into a log of risks and issues.",
+  "about": "Turn project notes into a list of risks.",
   "examples": [
    "your own project notes",
    "notes from a kick-off meeting"
@@ -1446,7 +1446,7 @@
  },
  {
   "id": "p45",
-  "title": "Spot the Vague Bits",
+  "title": "Find Unclear Words",
   "category": "Organise information",
   "application": "Application: Find the words a contractor or colleague could read differently from you. Which brief or specification is going out soon?",
   "prompts": [
@@ -1460,7 +1460,7 @@
   "ready": true,
   "why_not": "",
   "turns": "single",
-  "about": "Find the vague wording in a brief, with clearer rewrites.",
+  "about": "Find words people could get wrong, and fix them.",
   "examples": [
    "a paragraph from a brief",
    "a job advert",
@@ -1504,7 +1504,7 @@
  },
  {
   "id": "p47",
-  "title": "Lock the Output Format",
+  "title": "Comments into Themes",
   "category": "Organise information",
   "application": "Application: Lock the output into a fixed shape you can paste straight into a report. Which feedback or survey comments do you have to sort?",
   "prompts": [
@@ -1518,7 +1518,7 @@
   "ready": true,
   "why_not": "",
   "turns": "single",
-  "about": "Sort survey comments into themes, in a fixed layout.",
+  "about": "Sort feedback into themes and ideas.",
   "examples": [
    "survey comments",
    "feedback from an event",
@@ -1964,7 +1964,7 @@
  },
  {
   "id": "x15",
-  "title": "Build a Tiny Web Page",
+  "title": "Make a Web Page",
   "category": "Data and code",
   "application": "",
   "prompts": [
@@ -1979,7 +1979,7 @@
   "why_not": "",
   "turns": "single",
   "source": "sprint 21",
-  "about": "Build a small working web page without knowing any code.",
+  "about": "No code needed. Describe it, AI builds it.",
   "examples": [
    "shows a random lunch idea when I click a button",
    "works out how many days until Friday",
@@ -2019,7 +2019,7 @@
  },
  {
   "id": "x17",
-  "title": "Made-Up Test Data",
+  "title": "Fake Data to Practise On",
   "category": "Data and code",
   "application": "",
   "prompts": [
@@ -2034,7 +2034,7 @@
   "why_not": "",
   "turns": "single",
   "source": "sprint 113",
-  "about": "Get realistic made-up data for testing.",
+  "about": "Get fake data, so you never use real data.",
   "examples": [
    "library books with a title, author and due date",
    "job applicants with a name, role and interview date",
@@ -2046,7 +2046,7 @@
  },
  {
   "id": "x18",
-  "title": "Pull Details Out of a Mess",
+  "title": "Contacts into a Table",
   "category": "Data and code",
   "application": "",
   "prompts": [
@@ -2061,7 +2061,7 @@
   "why_not": "",
   "turns": "single",
   "source": "sprint 118",
-  "about": "Pull names, emails and phone numbers out of messy text.",
+  "about": "Turn messy text into a neat contact list.",
   "examples": [
    "a made-up email signature",
    "made-up notes from a phone call"
@@ -2072,7 +2072,7 @@
  },
  {
   "id": "x19",
-  "title": "Spot the Odd One Out",
+  "title": "Spot the Mistakes",
   "category": "Data and code",
   "application": "",
   "prompts": [
@@ -2087,7 +2087,7 @@
   "why_not": "",
   "turns": "single",
   "source": "sprint 123",
-  "about": "Find the entries in a list that don't look right.",
+  "about": "Find odd figures and repeats in a list.",
   "examples": [
    "a column of your own figures",
    "a list of dates",
@@ -2102,7 +2102,7 @@
  },
  {
   "id": "x25",
-  "title": "Learn SQL on Your Own Tables",
+  "title": "Practise SQL",
   "category": "Data and code",
   "application": "",
   "prompts": [
@@ -2117,7 +2117,7 @@
   "why_not": "",
   "turns": "single",
   "source": "Matt, 11 Nov 2026",
-  "about": "Practise SQL on your own table, with feedback on every query.",
+  "about": "AI sets SQL tasks on your table and marks them.",
   "examples": [
    "staff(staff_id, name, department, start_date)",
    "a CREATE TABLE statement of your own"
