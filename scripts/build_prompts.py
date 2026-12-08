@@ -73,9 +73,9 @@ TITLE_FIXES = {
     'bank-stakeholder-persona': ('Stakeholder Persona', 'See It Through Their Eyes'),
     'bank-risk-audit': ('Risk Prioritisation Audit', 'Which Claims to Check First'),
     'bank-socratic': ('One Question at a Time', 'The One Question That Matters'),
-    'bank-criteria': ('Weighted Criteria', 'Score Your Options'),
+    'bank-criteria': ('Weighted Criteria', 'A Fair Way to Choose'),
     'three-levels': ('Three Levels', 'Explain It at Three Levels'),
-    'bank-negative-constraints': ('Negative Constraints', 'Tell It What Not to Do'),
+    'bank-negative-constraints': ('Negative Constraints', 'A Tighter Summary'),
     'bank-exact-format': ('Exact Format', 'Comments into Themes'),
     'sourced-briefing': ('Sourced Briefing', 'Briefing with Sources'),
     'bank-dual-fact-check': ('Grounded vs General', "Web Search vs Copilot's Memory"),
@@ -111,6 +111,30 @@ PROOFREAD = {
     'limit-citations': [('title', 'Limit Test: Made-up Citations', 'Limit Test: Made-Up Citations')],
 }
 for _id, _fixes in PROOFREAD.items():
+    FIXES.setdefault(_id, []).extend(_fixes)
+
+# 2026-12-08, Matt approved the community review (deliverables/community-review-2026-12-08.md):
+# titles that say what you get, and plainer wording for the weakest prompts on the chart.
+TITLE_FIXES.update({
+    'devils-advocate-quick': ("Devil's Advocate (Your Critical Friend)", "Devil's Advocate"),
+    'limit-no-access': ("Limit Test: It Can't See Your Work", 'Can It See Your Work?'),
+    'limit-citations': ('Limit Test: Made-Up Citations', 'Will It Invent a Quote?'),
+    'limit-logic': ('Limit Test: The Impossible Rota', 'Can It Spot the Impossible?'),
+})
+REVIEW_2026_12_08 = {
+    'bank-trade-off': [('text', 'Evaluate [', 'We plan to ['),
+                       ('text', ' Give me only a two-column table: what the organisation gains, and what it costs the people using the service (not money).',
+                        ' Give me a two-column table: what the organisation gains, and what it costs the people who use the service (not money). Then name the group hit hardest and one way to soften it.')],
+    'how-will-this-land': [('text', ' Read it as a new starter, a busy manager, a sceptic and someone on a phone. Give one sentence each on how it lands, then write a better version.',
+                            ' Read it as a new starter, a busy manager and a sceptic. Give one line each on how it lands. Then rewrite it so all three would accept it.')],
+    'bank-exact-format': [('text', ' Use only two headings, "Frequent themes" and "Ideas we could act on", with bullet points. End with the exact text: END OF ANALYSIS',
+                           ' Group them into themes with a count for each. Then give three ideas we could act on this month.')],
+    'bank-criteria': [('text', ' Show the weights as percentages adding up to 100.',
+                       ' Show the weights as percentages adding up to 100. Then show me how to score two suppliers with it.')],
+    'bank-raid': [('text', ' Columns: Type (Risk, Assumption, Issue or Dependency), Description, Trigger, Mitigation, Owner.',
+                   ' Columns: What could go wrong, How likely, What we would do about it, Who owns it.')],
+}
+for _id, _fixes in REVIEW_2026_12_08.items():
     FIXES.setdefault(_id, []).extend(_fixes)
 
 for _id, (_old, _new) in TITLE_FIXES.items():
@@ -174,11 +198,19 @@ for m in re.finditer(r'<div class="eyebrow"[^>]*>(.*?)</div>|<details.*?</detail
 # Prompts that are not on the workshop page (adapted from the AI Discovery Sprint).
 # They carry x ids so they can never collide with a workshop exercise number.
 # x06 (Bedtime Story) was removed at Matt's request on 2026-11-10; do not reuse the id.
+# x07 (Reality TV Voiceover) was retired on 2026-12-08, last on the chart; do not reuse the id.
+# 2026-12-08, Matt: prompts moved to the section that fits what they produce, and the
+# prompts about prompting get a section of their own.
+SECTION_MOVES = {'p36': 'Write and rewrite', 'p46': 'Write and rewrite',
+                 'p37': 'Organise information', 'p38': 'Organise information', 'p39': 'Organise information'}
+for p in prompts:
+    p['category'] = SECTION_MOVES.get(p['id'], p['category'])
 SECTIONS = []
 for p in prompts:
     if p['category'] not in SECTIONS:
         SECTIONS.append(p['category'])
-SECTIONS += ['Data and code', 'Just for you']
+SECTIONS.insert(SECTIONS.index('Learn and explain') + 1, 'Get better at prompting')
+SECTIONS += ['Spreadsheets, data and code', 'Just for you']
 for extra in json.loads((ROOT / 'content' / 'extra-prompts.json').read_text(encoding='utf-8')):
     assert extra['category'] in SECTIONS and len(extra['try']) <= 3, extra['id']
     prompts.append({

@@ -338,7 +338,7 @@
   ]
  },
  "p45": {
-  "about": "Find words people could get wrong, and fix them.",
+  "about": "Find the phrases a reader could take two ways, with a clearer version of each.",
   "try": [
    "a paragraph from a brief",
    "a job advert",
@@ -409,7 +409,7 @@
   "note": "Check every quote and section number on legislation.gov.uk."
  },
  "p59": {
-  "about": "Give Copilot a logic puzzle and see whether it spots the catch.",
+  "about": "Ask for a rota that cannot exist and see whether Copilot admits it.",
   "try": [],
   "note": "The catch: this rota is impossible. A good answer says so; many draw a neat table that breaks the rules."
  }

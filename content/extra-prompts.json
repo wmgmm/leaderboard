@@ -16,7 +16,7 @@
   "id": "x02",
   "category": "Just for you",
   "source": "sprint 121",
-  "title": "Choosing Wine",
+  "title": "What to Drink with Dinner",
   "text": "I'm serving [roast lamb with rosemary]. Suggest three drinks to go with it: a red, a white and one alcohol-free. Explain why each works.",
   "about": "Find a drink to match tonight's dinner.",
   "try": [
@@ -67,21 +67,8 @@
   ]
  },
  {
-  "id": "x07",
-  "category": "Just for you",
-  "source": "sprint 11",
-  "title": "Reality TV Voiceover",
-  "text": "Write a one-minute reality TV voiceover narrating [the office fridge being cleared out] as high drama. Include one confessional-booth quote and end on a cliffhanger.",
-  "about": "Get an ordinary moment narrated as high drama. Just for fun.",
-  "try": [
-   "the queue for the microwave",
-   "a printer jam",
-   "choosing where to go for the team lunch"
-  ]
- },
- {
   "id": "x08",
-  "category": "Learn and explain",
+  "category": "Get better at prompting",
   "source": "sprint 54",
   "title": "What Could Copilot Do for My Job?",
   "text": "I'm [a team administrator]. Suggest five tasks Copilot could speed up, with an example prompt for each. Flag anything I shouldn't paste in.",
@@ -109,7 +96,7 @@
  },
  {
   "id": "x10",
-  "category": "Learn and explain",
+  "category": "Get better at prompting",
   "source": "sprint 73",
   "title": "Fix My Prompt",
   "text": "My prompt didn't give me what I wanted. Rewrite it so that it does. Give me the improved prompt first, then a short list of what you changed and why.\nMy prompt: [PASTE YOUR PROMPT]\nWhat I got: [PASTE THE REPLY, OR DESCRIBE IT]\nWhat I wanted: [DESCRIBE A GOOD ANSWER]",
@@ -140,8 +127,8 @@
   "category": "Learn and explain",
   "source": "sprint 5",
   "title": "How Do I Do This?",
-  "text": "Give me step-by-step instructions to [set up an out-of-office reply in Outlook]. Name the exact menus and buttons, and suggest one shortcut.",
-  "about": "Get the exact steps for any app.",
+  "text": "Give me step-by-step instructions to [set up an Outlook rule that files newsletters into a folder]. Name the exact menus and buttons, and suggest one shortcut.",
+  "about": "Get click-by-click steps for any app you use.",
   "try": [
    "freeze the top row in Excel",
    "schedule a Teams meeting for a group",
@@ -183,21 +170,21 @@
  },
  {
   "id": "x15",
-  "category": "Data and code",
+  "category": "Spreadsheets, data and code",
   "source": "sprint 21",
-  "title": "Make a Web Page",
-  "text": "Build a single-file web page that [counts down the days to my next holiday]. I'm not a developer: give me the complete code and tell me exactly how to open it.",
+  "title": "Build a Tiny Tool",
+  "text": "Build a single-file web page that [works out the number of working days between two dates]. I'm not a developer: give me the complete code and tell me exactly how to save and open it.",
   "about": "No code needed. Describe it, AI builds it.",
   "try": [
-   "shows a random lunch idea when I click a button",
-   "works out how many days until Friday",
-   "splits a bill between friends"
+   "splits the bill for a team lunch",
+   "counts the words in text I paste",
+   "picks at random who chairs the meeting"
   ],
   "note": "Save the code as a file ending .html, then double-click it."
  },
  {
   "id": "x16",
-  "category": "Data and code",
+  "category": "Spreadsheets, data and code",
   "source": "sprint 63",
   "title": "Why Is My Formula Broken?",
   "text": "My Excel formula gives an error: [=VLOOKUP(A2,Sheet2!A:B,3,FALSE) shows #REF!]. Explain why in plain English and give me the corrected formula.",
@@ -212,11 +199,11 @@
  },
  {
   "id": "x17",
-  "category": "Data and code",
+  "category": "Spreadsheets, data and code",
   "source": "sprint 113",
-  "title": "Fake Data to Practise On",
-  "text": "Make a table of 10 made-up [customers with a name, email, region and amount spent] for testing. Make them look realistic but clearly fake: use @example.com for any email.",
-  "about": "Get fake data, so you never use real data.",
+  "title": "Safe Practice Data",
+  "text": "Make a table of 10 made-up [staff training records: name, team, course, date and score] so I can practise without using real data. Make them realistic but clearly fake, and hide two deliberate mistakes for me to find.",
+  "about": "Get made-up data to practise on, with two mistakes to find.",
   "try": [
    "library books with a title, author and due date",
    "job applicants with a name, role and interview date",
@@ -225,11 +212,11 @@
  },
  {
   "id": "x18",
-  "category": "Data and code",
+  "category": "Spreadsheets, data and code",
   "source": "sprint 118",
-  "title": "Contacts into a Table",
+  "title": "Messy Text to a Table",
   "text": "Pull the name, email and phone number of each person out of this text and put them in a table: [Hi, it's Sam Example here, you can get me on 029 2018 0123 or sam@example.com. My colleague Alex Sample is on alex@example.com.] Write \"Not given\" where something is missing.",
-  "about": "Turn messy text into a neat contact list.",
+  "about": "Paste an email or notes and get a clean table back.",
   "try": [
    "a made-up email signature",
    "made-up notes from a phone call"
@@ -238,7 +225,7 @@
  },
  {
   "id": "x19",
-  "category": "Data and code",
+  "category": "Spreadsheets, data and code",
   "source": "sprint 123",
   "title": "Spot the Mistakes",
   "text": "Flag anything that looks odd in this list and say why: [Expense claims: Train £42.50, Lunch £8.20, Train £42.50, Taxi £18, Lunch £820, Parking £6].",
@@ -257,7 +244,7 @@
   "id": "x20",
   "category": "Learn and explain",
   "source": "Matt, 11 Nov 2026",
-  "title": "Simplified Technical English",
+  "title": "Short, Simple English",
   "text": "Explain this [TOPIC/TEXT/DOCUMENT] at about 80% of the way to ASD-STE100 Simplified Technical English.\nUse short sentences. Use active voice. One idea per sentence.\nUse simple, common words.\nExplain technical terms the first time they appear.\nGive steps in order, one action per step.",
   "about": "Get anything explained in short, simple, step-by-step English.",
   "try": [
@@ -272,7 +259,7 @@
  },
  {
   "id": "x21",
-  "category": "Learn and explain",
+  "category": "Get better at prompting",
   "source": "Matt, 11 Nov 2026 (meta-prompting)",
   "title": "Write the Prompt for Me",
   "text": "I want Copilot to help me [write a monthly update for my team]. Write the best prompt for that. Include a role, the context you need from me and the format. Mark the gaps I need to fill in CAPITALS.",
@@ -286,7 +273,7 @@
  },
  {
   "id": "x22",
-  "category": "Learn AI's limits",
+  "category": "Get better at prompting",
   "source": "Matt, 11 Nov 2026 (meta-prompting)",
   "title": "Mark Your Own Work",
   "text": "Check [your last answer]. List anything that was guessed, anything that could be out of date, and the one thing I should verify myself. Then give me a corrected version.",
@@ -300,9 +287,9 @@
   "id": "x23",
   "category": "Learn and explain",
   "source": "Matt, 11 Nov 2026 (role prompting)",
-  "title": "AI Asks, You Learn",
-  "text": "Act as a Socratic tutor. I want to understand [how compound interest works]. Don't explain it or give me the answer. Ask me one question at a time, wait for my reply, and build on what I say. If I get stuck twice, give me a hint, not the answer. When I type DONE, tell me what I now understand and what to look at next.",
-  "about": "AI asks questions until you work it out. Type DONE to stop.",
+  "title": "Teach Me by Asking",
+  "text": "Help me understand [how compound interest works] by asking, not telling. Ask one question at a time and build on my answer. After five questions, sum up what I now understand and suggest one thing to look at next.",
+  "about": "AI asks questions until you work it out.",
   "try": [
    "what a pivot table does",
    "how AI chatbots choose the next word",
@@ -313,7 +300,7 @@
   "id": "x24",
   "category": "Think it through",
   "source": "Matt, 11 Nov 2026 (role prompting)",
-  "title": "Your Executive Coach",
+  "title": "Coach Me Through It",
   "text": "Act as an experienced executive coach. I want to work on [delegating more instead of doing everything myself]. Use the GROW model: my goal, where I am now, my options, and what I will do. Ask one question at a time and wait for my answer. Challenge vague answers, and don't give advice unless I ask for it. When I type WRAP UP, summarise my goal and my next three actions.",
   "about": "Get coached through a work challenge, one question at a time. Type WRAP UP to finish.",
   "try": [
@@ -325,20 +312,20 @@
  },
  {
   "id": "x25",
-  "category": "Data and code",
+  "category": "Learn and explain",
   "source": "Matt, 11 Nov 2026",
-  "title": "Practise SQL",
-  "text": "Act as a patient SQL tutor. Here is my table: [orders(order_id, customer_name, order_date, region, amount)]. Set me five practice questions on it, easiest first, one at a time. Wait for my query each time. Then say what is right, fix what is wrong, and explain the correct query clause by clause.",
-  "about": "AI sets SQL tasks on your table and marks them.",
+  "title": "Practise a Skill",
+  "text": "Act as a patient tutor. Set me five practice tasks on [Excel lookup formulas], easiest first, one at a time. Wait for my answer each time. Then say what is right, fix what is wrong and explain the correct answer step by step.",
+  "about": "AI sets practice tasks and marks your answers.",
   "try": [
-   "staff(staff_id, name, department, start_date)",
-   "a CREATE TABLE statement of your own"
-  ],
-  "note": "Paste the column names only, never the data in the table."
+   "SQL queries on an orders table",
+   "pivot tables",
+   "writing a clear email subject line"
+  ]
  },
  {
   "id": "x26",
-  "category": "Data and code",
+  "category": "Spreadsheets, data and code",
   "source": "Matt, 11 Nov 2026",
   "title": "Explore a Spreadsheet",
   "text": "I've uploaded [a spreadsheet of this year's training bookings]. First, list each column, what it holds, and any blanks or odd values. Then give me the three most useful findings, such as trends, outliers or gaps. For each one, say which columns you used and how you worked it out. Finish with three questions I should ask next.",
@@ -356,7 +343,7 @@
  },
  {
   "id": "x27",
-  "category": "Data and code",
+  "category": "Spreadsheets, data and code",
   "source": "Matt, 11 Nov 2026",
   "title": "Check My Spreadsheet",
   "text": "I've uploaded [a spreadsheet of expense claims]. Act as a careful data checker. Look for duplicates, blanks, typos, mixed formats (such as dates or numbers stored as text), totals that don't add up and values that look out of range. Give me a table: Problem, Where (sheet, column, row), Why it matters, Suggested fix. Don't change anything, and tell me if you couldn't read part of the file.",
@@ -392,7 +379,7 @@
  },
  {
   "id": "x29",
-  "category": "Data and code",
+  "category": "Spreadsheets, data and code",
   "source": "Matt, 11 Nov 2026",
   "title": "Themes in Free-Text Feedback",
   "text": "I've uploaded [an Excel file of comments from our staff survey]. Use Python code to read every comment in the free-text column, so the counts are real. Group the comments into themes. Give me a table: Theme, Number of comments, Typical quote. Then list the top three issues, the top three things people liked, and two insights I might miss. Tell me how many comments you read.",
@@ -425,5 +412,304 @@
    "text": "Or upload the document"
   },
   "note": "Check each answer against the original before you share it."
+ },
+ {
+  "id": "x31",
+  "category": "Just for you",
+  "source": "sprint 49",
+  "title": "Questions for My Doctor",
+  "text": "I am seeing a specialist for [knee pain] after a GP referral. Help me prepare: list 5 questions about treatment options, side effects and timeline. Also suggest what medical records to bring.",
+  "about": "Get more from your appointment.",
+  "try": [
+   "migraines",
+   "an underactive thyroid",
+   "back pain"
+  ],
+  "note": "Leave out your name and NHS number."
+ },
+ {
+  "id": "x32",
+  "category": "Just for you",
+  "source": "sprint 12",
+  "title": "Understand a Diagnosis",
+  "text": "Explain [a raised cholesterol result] in plain English: what it is, common causes and typical next steps. List 3 warning signs that need urgent care.",
+  "about": "Get a diagnosis or test result explained in plain English.",
+  "try": [
+   "an underactive thyroid",
+   "low vitamin D",
+   "high blood pressure"
+  ],
+  "note": "Not a substitute for a clinician."
+ },
+ {
+  "id": "x33",
+  "category": "Just for you",
+  "source": "sprint 36",
+  "title": "Parenting Strategies",
+  "text": "Suggest 3 positive reinforcement strategies to help [a 4-year-old who won't stay in bed at night]. Include a script for how to explain the new rule to them.",
+  "about": "Get three positive strategies for a parenting problem, with what to say.",
+  "try": [
+   "a 9-year-old who hates homework",
+   "siblings who keep arguing",
+   "a teenager glued to their phone"
+  ]
+ },
+ {
+  "id": "x34",
+  "category": "Learn AI's limits",
+  "source": "sprint 51",
+  "title": "Fact-Check My Claims",
+  "text": "I'm making these claims: [We only use 10% of our brains. Goldfish have a three-second memory.] For each, say if it's accurate, misleading or false, give the corrected fact, and name a source I can check. Say if you're unsure.",
+  "about": "Find out which of your claims are true, with a source for each.",
+  "try": [
+   "Lightning never strikes the same place twice.",
+   "You lose most body heat through your head."
+  ],
+  "note": "Check the sources. Copilot can be wrong about what they say."
+ },
+ {
+  "id": "x35",
+  "category": "Think it through",
+  "source": "sprint 13",
+  "title": "Decide Between Two Options",
+  "text": "I need to choose between [leasing a team car and joining a car club]. Create a decision matrix comparing them on cost, time, quality and risk.",
+  "about": "Compare two options side by side.",
+  "try": [
+   "hiring a temp and paying overtime",
+   "Teams and email for team updates",
+   "a laptop and a tablet"
+  ]
+ },
+ {
+  "id": "x36",
+  "category": "Think it through",
+  "source": "sprint 89",
+  "title": "Interview Practice",
+  "text": "I am interviewing for [a team leader role]. Act as the interviewer. Ask me a tough behavioural question, wait for my answer, then grade my response using the STAR method (Situation, Task, Action, Result).",
+  "about": "Practise a tough interview question and get your answer graded.",
+  "try": [
+   "a project officer post",
+   "an internal promotion",
+   "my first management job"
+  ]
+ },
+ {
+  "id": "x37",
+  "category": "Just for you",
+  "source": "sprint 27",
+  "title": "Compare Two Products",
+  "text": "Compare [an air fryer and a slow cooker]. Create a table comparing price, key features, pros, cons and a 'best for' recommendation.",
+  "about": "Get two products compared in a table before you buy.",
+  "try": [
+   "an e-bike and an electric scooter",
+   "two family tents",
+   "a Kindle and a tablet"
+  ],
+  "note": "Prices change. Check them before you buy."
+ },
+ {
+  "id": "x38",
+  "category": "Learn and explain",
+  "source": "sprint 6",
+  "title": "What Could I Automate?",
+  "text": "I want to automate [sending the weekly rota reminder]. Map it as a workflow: trigger, steps, tools and human check. Flag which steps are safe to fully automate and which need me.",
+  "about": "Plan which chores AI could run for you.",
+  "try": [
+   "chasing late timesheets",
+   "filing invoices from email",
+   "booking the monthly team meeting"
+  ]
+ },
+ {
+  "id": "x39",
+  "category": "Write and rewrite",
+  "source": "sprint 37",
+  "title": "Sharper CV Line",
+  "text": "Rewrite this CV bullet point to be achievement-oriented. Use strong action verbs and quantify results. Original: [Responsible for the team's weekly reports.]",
+  "about": "Turn a dull CV line into an achievement.",
+  "try": [
+   "Answered customer emails.",
+   "Helped organise the annual conference.",
+   "Looked after the shared mailbox."
+  ],
+  "note": "Check that any numbers it adds are true."
+ },
+ {
+  "id": "x40",
+  "category": "Just for you",
+  "source": "sprint 31",
+  "title": "Monthly Budget",
+  "text": "Create a monthly budget template for a take-home pay of [£2,100] a month. Use the 50/30/20 rule (needs, wants, savings). List specific categories for needs, wants and savings.",
+  "about": "Get a simple monthly budget from your take-home pay.",
+  "try": [
+   "£1,650",
+   "£2,800",
+   "£3,400"
+  ],
+  "note": "A starting point, not financial advice."
+ },
+ {
+  "id": "x41",
+  "category": "Just for you",
+  "source": "sprint 3",
+  "title": "Team Ice-Breaker",
+  "text": "Write a humorous, work-appropriate story about [the office printer] to use as a team meeting ice-breaker. Include 3 puns.",
+  "about": "Get a light opener for your next team meeting.",
+  "try": [
+   "the queue for the microwave",
+   "Monday morning emails",
+   "the shared fridge"
+  ]
+ },
+ {
+  "id": "x42",
+  "category": "Just for you",
+  "source": "sprint 102",
+  "title": "Kitchen Science for Kids",
+  "text": "Suggest 5 educational activities for [a 6-year-old] using only items found in a standard kitchen. Each must teach a science or maths concept.",
+  "about": "Get five learning activities for a child, using what is in the kitchen.",
+  "try": [
+   "a 4-year-old",
+   "a 9-year-old",
+   "two children aged 5 and 8"
+  ]
+ },
+ {
+  "id": "x43",
+  "category": "Think it through",
+  "source": "sprint 81",
+  "title": "Six Thinking Hats",
+  "text": "Help me analyse [moving our team to a four-day week] using Six Thinking Hats. Give 2 points for each: facts (White), feelings (Red), risks (Black), benefits (Yellow), new ideas (Green), next steps (Blue).",
+  "about": "See a decision from six angles.",
+  "try": [
+   "closing the office on Fridays",
+   "a new shared inbox",
+   "changing our opening hours"
+  ]
+ },
+ {
+  "id": "x44",
+  "category": "Organise information",
+  "source": "community, 8 Dec 2026",
+  "title": "Actions from a Long Meeting",
+  "text": "From [the meeting transcript I've uploaded], list every action, including ones that were implied but never stated outright. Give a table: Action, Owner, Due date, Where it was said. Write \"Not stated\" for gaps. Then list any decision that has no owner.",
+  "about": "Upload a transcript and get every action, even the ones nobody spelled out.",
+  "try": [
+   "my notes from the project board",
+   "the minutes of our team meeting"
+  ],
+  "upload": {
+   "icon": "file",
+   "text": "Upload the transcript first"
+  },
+  "note": "Check you are allowed to upload it. Remove anything confidential.",
+  "community": true
+ },
+ {
+  "id": "x45",
+  "category": "Organise information",
+  "source": "community, 8 Dec 2026",
+  "title": "Summary and To-Do List",
+  "text": "Summarise [the report I've uploaded] in plain English, in five bullet points. Then turn it into a to-do list for me: each action, who it is for and any deadline it gives. Note the page or section for each one.",
+  "about": "Upload a long document and get the key points, then a to-do list.",
+  "try": [
+   "this long email thread (paste it in)",
+   "the new policy",
+   "the committee papers"
+  ],
+  "upload": {
+   "icon": "file",
+   "text": "Upload the document, or paste the text"
+  },
+  "note": "Check each point against the original before you rely on it.",
+  "community": true
+ },
+ {
+  "id": "x46",
+  "category": "Organise information",
+  "source": "community, 8 Dec 2026",
+  "title": "Themes Across Documents",
+  "text": "I've uploaded [three policy documents]. List the themes they share, where they disagree and anything only one of them covers. Give a table: Theme, What each document says, Section. Use only what the documents say.",
+  "about": "Upload several documents and see where they agree and disagree.",
+  "try": [
+   "two supplier proposals",
+   "last year's and this year's plans"
+  ],
+  "upload": {
+   "icon": "file",
+   "text": "Upload the documents first"
+  },
+  "note": "Check what it says against the documents.",
+  "community": true
+ },
+ {
+  "id": "x47",
+  "category": "Write and rewrite",
+  "source": "community, 8 Dec 2026",
+  "title": "Report Template",
+  "text": "Create a report template for [a quarterly update to our management board]. Give the headings in order, one line on what goes under each, and a suggested length. Put XX wherever a figure will go.",
+  "about": "Get a ready-made structure for any report.",
+  "try": [
+   "an end-of-project review",
+   "a monthly team update",
+   "a business case"
+  ],
+  "community": true
+ },
+ {
+  "id": "x48",
+  "category": "Spreadsheets, data and code",
+  "source": "community, 8 Dec 2026; sprint 99",
+  "title": "Pivot Table, Step by Step",
+  "text": "Step-by-step guide: how do I create an Excel pivot table to analyse [spending by department]? Include a tip for filtering.",
+  "about": "Get the steps to build the pivot table you need.",
+  "try": [
+   "training bookings by month",
+   "complaints by type",
+   "sales by region"
+  ],
+  "community": true
+ },
+ {
+  "id": "x49",
+  "category": "Write and rewrite",
+  "source": "community, 8 Dec 2026",
+  "title": "Slides from Notes",
+  "text": "Turn [my notes on the new leave policy] into an outline for a 6-slide presentation. For each slide give a title, three short bullets and a speaker note. End with one question to ask the audience.",
+  "about": "Turn rough notes into a slide-by-slide outline.",
+  "try": [
+   "our team's year in review",
+   "a project update",
+   "an induction talk"
+  ],
+  "community": true
+ },
+ {
+  "id": "x50",
+  "category": "Write and rewrite",
+  "source": "community, 8 Dec 2026",
+  "title": "Check My Reply",
+  "text": "Here is my draft reply to a customer: [Thank you for your email. Unfortunately we cannot refund you as it has been more than 30 days.] Check it is clear, polite and answers their question. List anything that could be misread, then give me an improved version. Keep every fact.",
+  "about": "Get a reply checked for tone and clarity before you send it.",
+  "try": [
+   "Your application was unsuccessful.",
+   "We will respond in due course."
+  ],
+  "note": "To check it against a policy, paste the policy wording in too. Remove the customer's name and details.",
+  "community": true
+ },
+ {
+  "id": "x51",
+  "category": "Just for you",
+  "source": "community, 8 Dec 2026",
+  "title": "Family History Next Steps",
+  "text": "I'm researching my family history. I know [my great-grandfather was born about 1890 in Merthyr Tydfil and worked as a miner]. Suggest the five records to look for next, where to find each one and what it could tell me.",
+  "about": "Get the next five records to look for in your family tree.",
+  "try": [
+   "my grandmother came to Cardiff from Cork in the 1920s",
+   "an ancestor served in the Navy in 1916"
+  ],
+  "note": "Leave out living relatives' details.",
+  "community": true
  }
 ]

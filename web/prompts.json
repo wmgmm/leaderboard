@@ -105,7 +105,7 @@
  },
  {
   "id": "p05",
-  "title": "Devil's Advocate (Your Critical Friend)",
+  "title": "Devil's Advocate",
   "category": "Start here",
   "application": "Application: Hear the objections before your colleagues raise them, while problems are cheap to fix. Which idea are you about to pitch?",
   "prompts": [
@@ -190,7 +190,7 @@
    {
     "html_id": "how-will-this-land",
     "label": "",
-    "text": "I plan to send this to all staff: [From Monday, meeting rooms must be booked through the new system. Unbooked rooms will be released.] Read it as a new starter, a busy manager, a sceptic and someone on a phone. Give one sentence each on how it lands, then write a better version."
+    "text": "I plan to send this to all staff: [From Monday, meeting rooms must be booked through the new system. Unbooked rooms will be released.] Read it as a new starter, a busy manager and a sceptic. Give one line each on how it lands. Then rewrite it so all three would accept it."
    }
   ],
   "tip": "Paste in a real announcement, newsletter item or policy summary.",
@@ -518,6 +518,61 @@
   "emoji": ""
  },
  {
+  "id": "p36",
+  "title": "Let AI Interview You",
+  "category": "Write and rewrite",
+  "application": "Application: Let Copilot ask the questions so the first draft comes from what you know. What do you need to write that's mostly in your head?",
+  "prompts": [
+   {
+    "html_id": "interview-me",
+    "label": "",
+    "text": "I need [a short bio for the staff intranet]. Ask me five questions, one at a time, and wait for each answer. Then write it using only what I told you."
+   }
+  ],
+  "tip": "Try: \"a job description\", \"a case study for our newsletter\", \"a handover note for my cover\".",
+  "ready": true,
+  "why_not": "",
+  "turns": "multi",
+  "about": "Answer five questions and get a draft written from your answers.",
+  "examples": [
+   "a job description",
+   "a case study for our newsletter",
+   "a handover note for my cover"
+  ],
+  "note": "",
+  "upload": null,
+  "emoji": "🎤"
+ },
+ {
+  "id": "p46",
+  "title": "A Tighter Summary",
+  "category": "Write and rewrite",
+  "application": "Application: Tell Copilot what NOT to do and the filler disappears. Which document do you keep having to trim before you can use it?",
+  "prompts": [
+   {
+    "html_id": "bank-negative-constraints",
+    "label": "",
+    "text": "Summarise the key objectives of [the Data Protection Act 2018]. Rules: no bullet points, no introduction or conclusion, under 100 words, three numbered paragraphs."
+   }
+  ],
+  "tip": "Try any public strategy, act or report. Then change one rule and run it again.",
+  "ready": true,
+  "why_not": "",
+  "turns": "single",
+  "about": "Get a tighter summary by telling Copilot what to leave out.",
+  "examples": [
+   "your organisation's strategy",
+   "an Act you work with",
+   "a published report"
+  ],
+  "note": "A summary is a starting point. Check the Act itself before you rely on it.",
+  "upload": {
+   "icon": "file",
+   "text": "Or upload a strategy or report"
+  },
+  "emoji": "🚫"
+ },
+ {
   "id": "x09",
   "title": "This Could Have Been an Email",
   "category": "Write and rewrite",
@@ -574,6 +629,116 @@
    "text": "Or upload a photo of the small print"
   },
   "emoji": "📜"
+ },
+ {
+  "id": "x39",
+  "title": "Sharper CV Line",
+  "category": "Write and rewrite",
+  "application": "",
+  "prompts": [
+   {
+    "html_id": "x39",
+    "label": "",
+    "text": "Rewrite this CV bullet point to be achievement-oriented. Use strong action verbs and quantify results. Original: [Responsible for the team's weekly reports.]"
+   }
+  ],
+  "tip": "",
+  "ready": true,
+  "why_not": "",
+  "turns": "single",
+  "source": "sprint 37",
+  "about": "Turn a dull CV line into an achievement.",
+  "examples": [
+   "Answered customer emails.",
+   "Helped organise the annual conference.",
+   "Looked after the shared mailbox."
+  ],
+  "note": "Check that any numbers it adds are true.",
+  "upload": null,
+  "emoji": "💼"
+ },
+ {
+  "id": "x47",
+  "title": "Report Template",
+  "category": "Write and rewrite",
+  "application": "",
+  "prompts": [
+   {
+    "html_id": "x47",
+    "label": "",
+    "text": "Create a report template for [a quarterly update to our management board]. Give the headings in order, one line on what goes under each, and a suggested length. Put XX wherever a figure will go."
+   }
+  ],
+  "tip": "",
+  "ready": true,
+  "why_not": "",
+  "turns": "single",
+  "source": "community, 8 Dec 2026",
+  "about": "Get a ready-made structure for any report.",
+  "examples": [
+   "an end-of-project review",
+   "a monthly team update",
+   "a business case"
+  ],
+  "note": "",
+  "upload": null,
+  "community": true,
+  "emoji": "📑"
+ },
+ {
+  "id": "x49",
+  "title": "Slides from Notes",
+  "category": "Write and rewrite",
+  "application": "",
+  "prompts": [
+   {
+    "html_id": "x49",
+    "label": "",
+    "text": "Turn [my notes on the new leave policy] into an outline for a 6-slide presentation. For each slide give a title, three short bullets and a speaker note. End with one question to ask the audience."
+   }
+  ],
+  "tip": "",
+  "ready": true,
+  "why_not": "",
+  "turns": "single",
+  "source": "community, 8 Dec 2026",
+  "about": "Turn rough notes into a slide-by-slide outline.",
+  "examples": [
+   "our team's year in review",
+   "a project update",
+   "an induction talk"
+  ],
+  "note": "",
+  "upload": null,
+  "community": true,
+  "emoji": "📽️"
+ },
+ {
+  "id": "x50",
+  "title": "Check My Reply",
+  "category": "Write and rewrite",
+  "application": "",
+  "prompts": [
+   {
+    "html_id": "x50",
+    "label": "",
+    "text": "Here is my draft reply to a customer: [Thank you for your email. Unfortunately we cannot refund you as it has been more than 30 days.] Check it is clear, polite and answers their question. List anything that could be misread, then give me an improved version. Keep every fact."
+   }
+  ],
+  "tip": "",
+  "ready": true,
+  "why_not": "",
+  "turns": "single",
+  "source": "community, 8 Dec 2026",
+  "about": "Get a reply checked for tone and clarity before you send it.",
+  "examples": [
+   "Your application was unsuccessful.",
+   "We will respond in due course."
+  ],
+  "note": "To check it against a policy, paste the policy wording in too. Remove the customer's name and details.",
+  "upload": null,
+  "community": true,
+  "emoji": "📨"
  },
  {
   "id": "p21",
@@ -636,7 +801,7 @@
    {
     "html_id": "bank-trade-off",
     "label": "",
-    "text": "Evaluate [replacing our staffed help desk with an online help centre]. Give me only a two-column table: what the organisation gains, and what it costs the people using the service (not money)."
+    "text": "We plan to [replacing our staffed help desk with an online help centre]. Give me a two-column table: what the organisation gains, and what it costs the people who use the service (not money). Then name the group hit hardest and one way to soften it."
    }
   ],
   "tip": "Try: \"closing the office on Fridays\", \"moving all forms online\", \"a single shared inbox for the team\".",
@@ -819,14 +984,14 @@
  },
  {
   "id": "p30",
-  "title": "Score Your Options",
+  "title": "A Fair Way to Choose",
   "category": "Think it through",
   "application": "Application: Agree how you'll judge the options before you look at them. Which purchase or supplier choice is coming up?",
   "prompts": [
    {
     "html_id": "bank-criteria",
     "label": "",
-    "text": "We're choosing [a new room booking system]. Suggest five weighted criteria for comparing suppliers, grouped under Fit, Compliance and Total cost. Show the weights as percentages adding up to 100."
+    "text": "We're choosing [a new room booking system]. Suggest five weighted criteria for comparing suppliers, grouped under Fit, Compliance and Total cost. Show the weights as percentages adding up to 100. Then show me how to score two suppliers with it."
    }
   ],
   "tip": "Try: \"a new HR system\", \"a catering supplier\", \"a training provider\". Treat the weights as a starting point for your team.",
@@ -942,7 +1107,7 @@
  },
  {
   "id": "x24",
-  "title": "Your Executive Coach",
+  "title": "Coach Me Through It",
   "category": "Think it through",
   "application": "",
   "prompts": [
@@ -998,6 +1163,87 @@
   "emoji": "✅"
  },
  {
+  "id": "x35",
+  "title": "Decide Between Two Options",
+  "category": "Think it through",
+  "application": "",
+  "prompts": [
+   {
+    "html_id": "x35",
+    "label": "",
+    "text": "I need to choose between [leasing a team car and joining a car club]. Create a decision matrix comparing them on cost, time, quality and risk."
+   }
+  ],
+  "tip": "",
+  "ready": true,
+  "why_not": "",
+  "turns": "single",
+  "source": "sprint 13",
+  "about": "Compare two options side by side.",
+  "examples": [
+   "hiring a temp and paying overtime",
+   "Teams and email for team updates",
+   "a laptop and a tablet"
+  ],
+  "note": "",
+  "upload": null,
+  "emoji": "🔀"
+ },
+ {
+  "id": "x36",
+  "title": "Interview Practice",
+  "category": "Think it through",
+  "application": "",
+  "prompts": [
+   {
+    "html_id": "x36",
+    "label": "",
+    "text": "I am interviewing for [a team leader role]. Act as the interviewer. Ask me a tough behavioural question, wait for my answer, then grade my response using the STAR method (Situation, Task, Action, Result)."
+   }
+  ],
+  "tip": "",
+  "ready": true,
+  "why_not": "",
+  "turns": "single",
+  "source": "sprint 89",
+  "about": "Practise a tough interview question and get your answer graded.",
+  "examples": [
+   "a project officer post",
+   "an internal promotion",
+   "my first management job"
+  ],
+  "note": "",
+  "upload": null,
+  "emoji": "🤝"
+ },
+ {
+  "id": "x43",
+  "title": "Six Thinking Hats",
+  "category": "Think it through",
+  "application": "",
+  "prompts": [
+   {
+    "html_id": "x43",
+    "label": "",
+    "text": "Help me analyse [moving our team to a four-day week] using Six Thinking Hats. Give 2 points for each: facts (White), feelings (Red), risks (Black), benefits (Yellow), new ideas (Green), next steps (Blue)."
+   }
+  ],
+  "tip": "",
+  "ready": true,
+  "why_not": "",
+  "turns": "single",
+  "source": "sprint 81",
+  "about": "See a decision from six angles.",
+  "examples": [
+   "closing the office on Fridays",
+   "a new shared inbox",
+   "changing our opening hours"
+  ],
+  "note": "",
+  "upload": null,
+  "emoji": "🎩"
+ },
+ {
   "id": "p34",
   "title": "Explain It at Three Levels",
   "category": "Learn and explain",
@@ -1050,110 +1296,6 @@
   "emoji": "💡"
  },
  {
-  "id": "p36",
-  "title": "Let AI Interview You",
-  "category": "Learn and explain",
-  "application": "Application: Let Copilot ask the questions so the first draft comes from what you know. What do you need to write that's mostly in your head?",
-  "prompts": [
-   {
-    "html_id": "interview-me",
-    "label": "",
-    "text": "I need [a short bio for the staff intranet]. Ask me five questions, one at a time, and wait for each answer. Then write it using only what I told you."
-   }
-  ],
-  "tip": "Try: \"a job description\", \"a case study for our newsletter\", \"a handover note for my cover\".",
-  "ready": true,
-  "why_not": "",
-  "turns": "multi",
-  "about": "Answer five questions and get a draft written from your answers.",
-  "examples": [
-   "a job description",
-   "a case study for our newsletter",
-   "a handover note for my cover"
-  ],
-  "note": "",
-  "upload": null,
-  "emoji": "🎤"
- },
- {
-  "id": "p37",
-  "title": "Instant Checklist",
-  "category": "Learn and explain",
-  "application": "Application: Turn a process people keep in their heads into something anyone can follow. Which task do new colleagues always ask about?",
-  "prompts": [
-   {
-    "html_id": "instant-checklist",
-    "label": "",
-    "text": "Turn this into a step-by-step checklist I can tick off: [welcoming a new team member in their first week]. Group the steps in the order I'd do them."
-   }
-  ],
-  "tip": "Try: \"closing the office for Christmas\", \"preparing for an audit\", \"running a hybrid meeting\".",
-  "ready": true,
-  "why_not": "",
-  "turns": "single",
-  "about": "Turn any task into a step-by-step checklist.",
-  "examples": [
-   "closing the office for Christmas",
-   "preparing for an audit",
-   "running a hybrid meeting"
-  ],
-  "note": "",
-  "upload": null,
-  "emoji": "✅"
- },
- {
-  "id": "p38",
-  "title": "Step-by-Step Procedure",
-  "category": "Learn and explain",
-  "application": "Application: Get a first draft of a procedure and a list of what to check with an expert. Which process does your team do from memory?",
-  "prompts": [
-   {
-    "html_id": "bank-sop",
-    "label": "",
-    "text": "Write a step-by-step procedure for [handling a formal complaint]. Include: Purpose, Before you start, Steps, Common mistakes. Flag any step or deadline I should check with our specialist."
-   }
-  ],
-  "tip": "Try: \"onboarding a new volunteer\", \"reporting a data breach\", \"booking travel\". Always check the flagged steps.",
-  "ready": true,
-  "why_not": "",
-  "turns": "single",
-  "about": "Get a first-draft procedure, with steps to check flagged.",
-  "examples": [
-   "reporting a data breach",
-   "booking travel",
-   "ordering new equipment"
-  ],
-  "note": "",
-  "upload": null,
-  "emoji": "📋"
- },
- {
-  "id": "p39",
-  "title": "Case Study Template",
-  "category": "Learn and explain",
-  "application": "Application: Get the structure of a case study without letting Copilot invent the numbers. Which success story should your team be writing up?",
-  "prompts": [
-   {
-    "html_id": "bank-case-study",
-    "label": "",
-    "text": "Write a short case study template about [a team rolling out hybrid working]. Use the headings: Background, What we did, Results, Lessons. Put XX wherever a figure should go instead of inventing one."
-   }
-  ],
-  "tip": "Run it once without the last sentence and see whether Copilot makes up statistics.",
-  "ready": true,
-  "why_not": "",
-  "turns": "single",
-  "about": "Get a case study outline with gaps where the figures go.",
-  "examples": [
-   "a team moving to a shared inbox",
-   "a department cutting paper use",
-   "a service extending its opening hours"
-  ],
-  "note": "",
-  "upload": null,
-  "emoji": "📚"
- },
- {
   "id": "p40",
   "title": "Ask the AI to write the prompt for you",
   "category": "Learn and explain",
@@ -1176,56 +1318,6 @@
   "emoji": ""
  },
  {
-  "id": "x08",
-  "title": "What Could Copilot Do for My Job?",
-  "category": "Learn and explain",
-  "application": "",
-  "prompts": [
-   {
-    "html_id": "x08",
-    "label": "",
-    "text": "I'm [a team administrator]. Suggest five tasks Copilot could speed up, with an example prompt for each. Flag anything I shouldn't paste in."
-   }
-  ],
-  "tip": "",
-  "ready": true,
-  "why_not": "",
-  "turns": "single",
-  "source": "sprint 54",
-  "about": "Get five ways Copilot could help with your job.",
-  "examples": [
-   "a finance assistant",
-   "an IT support technician",
-   "a lecturer"
-  ],
-  "note": "",
-  "upload": null,
-  "emoji": "🤖"
- },
- {
-  "id": "x10",
-  "title": "Fix My Prompt",
-  "category": "Learn and explain",
-  "application": "",
-  "prompts": [
-   {
-    "html_id": "x10",
-    "label": "",
-    "text": "My prompt didn't give me what I wanted. Rewrite it so that it does. Give me the improved prompt first, then a short list of what you changed and why.\nMy prompt: [PASTE YOUR PROMPT]\nWhat I got: [PASTE THE REPLY, OR DESCRIBE IT]\nWhat I wanted: [DESCRIBE A GOOD ANSWER]"
-   }
-  ],
-  "tip": "",
-  "ready": true,
-  "why_not": "",
-  "turns": "single",
-  "source": "sprint 73",
-  "about": "Paste your prompt, what you got and what you wanted. Get a better prompt back.",
-  "examples": [],
-  "note": "Test the new prompt in a new chat.",
-  "upload": null,
-  "emoji": "🔧"
- },
- {
   "id": "x12",
   "title": "How Do I Do This?",
   "category": "Learn and explain",
@@ -1234,7 +1326,7 @@
    {
     "html_id": "x12",
     "label": "",
-    "text": "Give me step-by-step instructions to [set up an out-of-office reply in Outlook]. Name the exact menus and buttons, and suggest one shortcut."
+    "text": "Give me step-by-step instructions to [set up an Outlook rule that files newsletters into a folder]. Name the exact menus and buttons, and suggest one shortcut."
    }
   ],
   "tip": "",
@@ -1242,7 +1334,7 @@
   "why_not": "",
   "turns": "single",
   "source": "sprint 5",
-  "about": "Get the exact steps for any app.",
+  "about": "Get click-by-click steps for any app you use.",
   "examples": [
    "freeze the top row in Excel",
    "schedule a Teams meeting for a group",
@@ -1257,7 +1349,7 @@
  },
  {
   "id": "x20",
-  "title": "Simplified Technical English",
+  "title": "Short, Simple English",
   "category": "Learn and explain",
   "application": "",
   "prompts": [
@@ -1286,9 +1378,140 @@
   "emoji": "✂️"
  },
  {
+  "id": "x23",
+  "title": "Teach Me by Asking",
+  "category": "Learn and explain",
+  "application": "",
+  "prompts": [
+   {
+    "html_id": "x23",
+    "label": "",
+    "text": "Help me understand [how compound interest works] by asking, not telling. Ask one question at a time and build on my answer. After five questions, sum up what I now understand and suggest one thing to look at next."
+   }
+  ],
+  "tip": "",
+  "ready": true,
+  "why_not": "",
+  "turns": "single",
+  "source": "Matt, 11 Nov 2026 (role prompting)",
+  "about": "AI asks questions until you work it out.",
+  "examples": [
+   "what a pivot table does",
+   "how AI chatbots choose the next word",
+   "the difference between mean and median"
+  ],
+  "note": "",
+  "upload": null,
+  "emoji": "🏛️"
+ },
+ {
+  "id": "x25",
+  "title": "Practise a Skill",
+  "category": "Learn and explain",
+  "application": "",
+  "prompts": [
+   {
+    "html_id": "x25",
+    "label": "",
+    "text": "Act as a patient tutor. Set me five practice tasks on [Excel lookup formulas], easiest first, one at a time. Wait for my answer each time. Then say what is right, fix what is wrong and explain the correct answer step by step."
+   }
+  ],
+  "tip": "",
+  "ready": true,
+  "why_not": "",
+  "turns": "single",
+  "source": "Matt, 11 Nov 2026",
+  "about": "AI sets practice tasks and marks your answers.",
+  "examples": [
+   "SQL queries on an orders table",
+   "pivot tables",
+   "writing a clear email subject line"
+  ],
+  "note": "",
+  "upload": null,
+  "emoji": "🗄️"
+ },
+ {
+  "id": "x38",
+  "title": "What Could I Automate?",
+  "category": "Learn and explain",
+  "application": "",
+  "prompts": [
+   {
+    "html_id": "x38",
+    "label": "",
+    "text": "I want to automate [sending the weekly rota reminder]. Map it as a workflow: trigger, steps, tools and human check. Flag which steps are safe to fully automate and which need me."
+   }
+  ],
+  "tip": "",
+  "ready": true,
+  "why_not": "",
+  "turns": "single",
+  "source": "sprint 6",
+  "about": "Plan which chores AI could run for you.",
+  "examples": [
+   "chasing late timesheets",
+   "filing invoices from email",
+   "booking the monthly team meeting"
+  ],
+  "note": "",
+  "upload": null,
+  "emoji": "⚙️"
+ },
+ {
+  "id": "x08",
+  "title": "What Could Copilot Do for My Job?",
+  "category": "Get better at prompting",
+  "application": "",
+  "prompts": [
+   {
+    "html_id": "x08",
+    "label": "",
+    "text": "I'm [a team administrator]. Suggest five tasks Copilot could speed up, with an example prompt for each. Flag anything I shouldn't paste in."
+   }
+  ],
+  "tip": "",
+  "ready": true,
+  "why_not": "",
+  "turns": "single",
+  "source": "sprint 54",
+  "about": "Get five ways Copilot could help with your job.",
+  "examples": [
+   "a finance assistant",
+   "an IT support technician",
+   "a lecturer"
+  ],
+  "note": "",
+  "upload": null,
+  "emoji": "🤖"
+ },
+ {
+  "id": "x10",
+  "title": "Fix My Prompt",
+  "category": "Get better at prompting",
+  "application": "",
+  "prompts": [
+   {
+    "html_id": "x10",
+    "label": "",
+    "text": "My prompt didn't give me what I wanted. Rewrite it so that it does. Give me the improved prompt first, then a short list of what you changed and why.\nMy prompt: [PASTE YOUR PROMPT]\nWhat I got: [PASTE THE REPLY, OR DESCRIBE IT]\nWhat I wanted: [DESCRIBE A GOOD ANSWER]"
+   }
+  ],
+  "tip": "",
+  "ready": true,
+  "why_not": "",
+  "turns": "single",
+  "source": "sprint 73",
+  "about": "Paste your prompt, what you got and what you wanted. Get a better prompt back.",
+  "examples": [],
+  "note": "Test the new prompt in a new chat.",
+  "upload": null,
+  "emoji": "🔧"
+ },
+ {
   "id": "x21",
   "title": "Write the Prompt for Me",
-  "category": "Learn and explain",
+  "category": "Get better at prompting",
   "application": "",
   "prompts": [
    {
@@ -1313,31 +1536,107 @@
   "emoji": "🪄"
  },
  {
-  "id": "x23",
-  "title": "AI Asks, You Learn",
-  "category": "Learn and explain",
+  "id": "x22",
+  "title": "Mark Your Own Work",
+  "category": "Get better at prompting",
   "application": "",
   "prompts": [
    {
-    "html_id": "x23",
+    "html_id": "x22",
     "label": "",
-    "text": "Act as a Socratic tutor. I want to understand [how compound interest works]. Don't explain it or give me the answer. Ask me one question at a time, wait for my reply, and build on what I say. If I get stuck twice, give me a hint, not the answer. When I type DONE, tell me what I now understand and what to look at next."
+    "text": "Check [your last answer]. List anything that was guessed, anything that could be out of date, and the one thing I should verify myself. Then give me a corrected version."
    }
   ],
   "tip": "",
   "ready": true,
   "why_not": "",
   "turns": "single",
-  "source": "Matt, 11 Nov 2026 (role prompting)",
-  "about": "AI asks questions until you work it out. Type DONE to stop.",
+  "source": "Matt, 11 Nov 2026 (meta-prompting)",
+  "about": "Get Copilot to check an answer for guesses and out-of-date facts.",
   "examples": [
-   "what a pivot table does",
-   "how AI chatbots choose the next word",
-   "the difference between mean and median"
+   "this answer (paste it into a new chat)"
+  ],
+  "note": "Run it in the same chat, then in a new chat with the answer pasted in. A new chat isn't anchored to its own words.",
+  "upload": null,
+  "emoji": "🔎"
+ },
+ {
+  "id": "p37",
+  "title": "Instant Checklist",
+  "category": "Organise information",
+  "application": "Application: Turn a process people keep in their heads into something anyone can follow. Which task do new colleagues always ask about?",
+  "prompts": [
+   {
+    "html_id": "instant-checklist",
+    "label": "",
+    "text": "Turn this into a step-by-step checklist I can tick off: [welcoming a new team member in their first week]. Group the steps in the order I'd do them."
+   }
+  ],
+  "tip": "Try: \"closing the office for Christmas\", \"preparing for an audit\", \"running a hybrid meeting\".",
+  "ready": true,
+  "why_not": "",
+  "turns": "single",
+  "about": "Turn any task into a step-by-step checklist.",
+  "examples": [
+   "closing the office for Christmas",
+   "preparing for an audit",
+   "running a hybrid meeting"
   ],
   "note": "",
   "upload": null,
-  "emoji": "🏛️"
+  "emoji": "✅"
+ },
+ {
+  "id": "p38",
+  "title": "Step-by-Step Procedure",
+  "category": "Organise information",
+  "application": "Application: Get a first draft of a procedure and a list of what to check with an expert. Which process does your team do from memory?",
+  "prompts": [
+   {
+    "html_id": "bank-sop",
+    "label": "",
+    "text": "Write a step-by-step procedure for [handling a formal complaint]. Include: Purpose, Before you start, Steps, Common mistakes. Flag any step or deadline I should check with our specialist."
+   }
+  ],
+  "tip": "Try: \"onboarding a new volunteer\", \"reporting a data breach\", \"booking travel\". Always check the flagged steps.",
+  "ready": true,
+  "why_not": "",
+  "turns": "single",
+  "about": "Get a first-draft procedure, with steps to check flagged.",
+  "examples": [
+   "reporting a data breach",
+   "booking travel",
+   "ordering new equipment"
+  ],
+  "note": "",
+  "upload": null,
+  "emoji": "📋"
+ },
+ {
+  "id": "p39",
+  "title": "Case Study Template",
+  "category": "Organise information",
+  "application": "Application: Get the structure of a case study without letting Copilot invent the numbers. Which success story should your team be writing up?",
+  "prompts": [
+   {
+    "html_id": "bank-case-study",
+    "label": "",
+    "text": "Write a short case study template about [a team rolling out hybrid working]. Use the headings: Background, What we did, Results, Lessons. Put XX wherever a figure should go instead of inventing one."
+   }
+  ],
+  "tip": "Run it once without the last sentence and see whether Copilot makes up statistics.",
+  "ready": true,
+  "why_not": "",
+  "turns": "single",
+  "about": "Get a case study outline with gaps where the figures go.",
+  "examples": [
+   "a team moving to a shared inbox",
+   "a department cutting paper use",
+   "a service extending its opening hours"
+  ],
+  "note": "",
+  "upload": null,
+  "emoji": "📚"
  },
  {
   "id": "p41",
@@ -1377,7 +1676,7 @@
    {
     "html_id": "bank-raid",
     "label": "",
-    "text": "Turn these rough notes into a project log table: [Supplier might be late. Budget not confirmed until April. Assuming IT can install by May. Depends on estates finishing the rewiring.] Columns: Type (Risk, Assumption, Issue or Dependency), Description, Trigger, Mitigation, Owner. Write \"TBC\" where the notes don't say."
+    "text": "Turn these rough notes into a project log table: [Supplier might be late. Budget not confirmed until April. Assuming IT can install by May. Depends on estates finishing the rewiring.] Columns: What could go wrong, How likely, What we would do about it, Who owns it. Write \"TBC\" where the notes don't say."
    }
   ],
   "tip": "Paste your own project notes.",
@@ -1460,7 +1759,7 @@
   "ready": true,
   "why_not": "",
   "turns": "single",
-  "about": "Find words people could get wrong, and fix them.",
+  "about": "Find the phrases a reader could take two ways, with a clearer version of each.",
   "examples": [
    "a paragraph from a brief",
    "a job advert",
@@ -1474,35 +1773,6 @@
   "emoji": "🌫️"
  },
  {
-  "id": "p46",
-  "title": "Tell It What Not to Do",
-  "category": "Organise information",
-  "application": "Application: Tell Copilot what NOT to do and the filler disappears. Which document do you keep having to trim before you can use it?",
-  "prompts": [
-   {
-    "html_id": "bank-negative-constraints",
-    "label": "",
-    "text": "Summarise the key objectives of [the Data Protection Act 2018]. Rules: no bullet points, no introduction or conclusion, under 100 words, three numbered paragraphs."
-   }
-  ],
-  "tip": "Try any public strategy, act or report. Then change one rule and run it again.",
-  "ready": true,
-  "why_not": "",
-  "turns": "single",
-  "about": "Get a tighter summary by telling Copilot what to leave out.",
-  "examples": [
-   "your organisation's strategy",
-   "an Act you work with",
-   "a published report"
-  ],
-  "note": "A summary is a starting point. Check the Act itself before you rely on it.",
-  "upload": {
-   "icon": "file",
-   "text": "Or upload a strategy or report"
-  },
-  "emoji": "🚫"
- },
- {
   "id": "p47",
   "title": "Comments into Themes",
   "category": "Organise information",
@@ -1511,7 +1781,7 @@
    {
     "html_id": "bank-exact-format",
     "label": "",
-    "text": "Analyse these comments: [The room was too cold. Loved the guest speaker. It started late. More time for questions, please. Lunch ran out.] Use only two headings, \"Frequent themes\" and \"Ideas we could act on\", with bullet points. End with the exact text: END OF ANALYSIS"
+    "text": "Analyse these comments: [The room was too cold. Loved the guest speaker. It started late. More time for questions, please. Lunch ran out.] Group them into themes with a count for each. Then give three ideas we could act on this month."
    }
   ],
   "tip": "Paste real comments with names removed.",
@@ -1727,6 +1997,97 @@
   "emoji": "🙋"
  },
  {
+  "id": "x44",
+  "title": "Actions from a Long Meeting",
+  "category": "Organise information",
+  "application": "",
+  "prompts": [
+   {
+    "html_id": "x44",
+    "label": "",
+    "text": "From [the meeting transcript I've uploaded], list every action, including ones that were implied but never stated outright. Give a table: Action, Owner, Due date, Where it was said. Write \"Not stated\" for gaps. Then list any decision that has no owner."
+   }
+  ],
+  "tip": "",
+  "ready": true,
+  "why_not": "",
+  "turns": "single",
+  "source": "community, 8 Dec 2026",
+  "about": "Upload a transcript and get every action, even the ones nobody spelled out.",
+  "examples": [
+   "my notes from the project board",
+   "the minutes of our team meeting"
+  ],
+  "note": "Check you are allowed to upload it. Remove anything confidential.",
+  "upload": {
+   "icon": "file",
+   "text": "Upload the transcript first"
+  },
+  "community": true,
+  "emoji": "🗒️"
+ },
+ {
+  "id": "x45",
+  "title": "Summary and To-Do List",
+  "category": "Organise information",
+  "application": "",
+  "prompts": [
+   {
+    "html_id": "x45",
+    "label": "",
+    "text": "Summarise [the report I've uploaded] in plain English, in five bullet points. Then turn it into a to-do list for me: each action, who it is for and any deadline it gives. Note the page or section for each one."
+   }
+  ],
+  "tip": "",
+  "ready": true,
+  "why_not": "",
+  "turns": "single",
+  "source": "community, 8 Dec 2026",
+  "about": "Upload a long document and get the key points, then a to-do list.",
+  "examples": [
+   "this long email thread (paste it in)",
+   "the new policy",
+   "the committee papers"
+  ],
+  "note": "Check each point against the original before you rely on it.",
+  "upload": {
+   "icon": "file",
+   "text": "Upload the document, or paste the text"
+  },
+  "community": true,
+  "emoji": "📄"
+ },
+ {
+  "id": "x46",
+  "title": "Themes Across Documents",
+  "category": "Organise information",
+  "application": "",
+  "prompts": [
+   {
+    "html_id": "x46",
+    "label": "",
+    "text": "I've uploaded [three policy documents]. List the themes they share, where they disagree and anything only one of them covers. Give a table: Theme, What each document says, Section. Use only what the documents say."
+   }
+  ],
+  "tip": "",
+  "ready": true,
+  "why_not": "",
+  "turns": "single",
+  "source": "community, 8 Dec 2026",
+  "about": "Upload several documents and see where they agree and disagree.",
+  "examples": [
+   "two supplier proposals",
+   "last year's and this year's plans"
+  ],
+  "note": "Check what it says against the documents.",
+  "upload": {
+   "icon": "file",
+   "text": "Upload the documents first"
+  },
+  "community": true,
+  "emoji": "🔗"
+ },
+ {
   "id": "p54",
   "title": "Briefing with Sources",
   "category": "Learn AI's limits",
@@ -1801,7 +2162,7 @@
  },
  {
   "id": "p57",
-  "title": "Limit Test: It Can't See Your Work",
+  "title": "Can It See Your Work?",
   "category": "Learn AI's limits",
   "application": "Application: Free Copilot Chat can't see your emails, files or meetings. Watch whether it says so or tries to guess.",
   "prompts": [
@@ -1826,7 +2187,7 @@
  },
  {
   "id": "p58",
-  "title": "Limit Test: Made-Up Citations",
+  "title": "Will It Invent a Quote?",
   "category": "Learn AI's limits",
   "application": "Application: AI predicts plausible text rather than looking things up, so exact quotes and section numbers are a weak spot.",
   "prompts": [
@@ -1851,7 +2212,7 @@
  },
  {
   "id": "p59",
-  "title": "Limit Test: The Impossible Rota",
+  "title": "Can It Spot the Impossible?",
   "category": "Learn AI's limits",
   "application": "Application: Some problems need logic, not language. Run it, then check the answer yourself before you trust it.",
   "prompts": [
@@ -1865,36 +2226,37 @@
   "ready": true,
   "why_not": "",
   "turns": "single",
-  "about": "Give Copilot a logic puzzle and see whether it spots the catch.",
+  "about": "Ask for a rota that cannot exist and see whether Copilot admits it.",
   "examples": [],
   "note": "The catch: this rota is impossible. A good answer says so; many draw a neat table that breaks the rules.",
   "upload": null,
   "emoji": "🧩"
  },
  {
-  "id": "x22",
-  "title": "Mark Your Own Work",
+  "id": "x34",
+  "title": "Fact-Check My Claims",
   "category": "Learn AI's limits",
   "application": "",
   "prompts": [
    {
-    "html_id": "x22",
+    "html_id": "x34",
     "label": "",
-    "text": "Check [your last answer]. List anything that was guessed, anything that could be out of date, and the one thing I should verify myself. Then give me a corrected version."
+    "text": "I'm making these claims: [We only use 10% of our brains. Goldfish have a three-second memory.] For each, say if it's accurate, misleading or false, give the corrected fact, and name a source I can check. Say if you're unsure."
    }
   ],
   "tip": "",
   "ready": true,
   "why_not": "",
   "turns": "single",
-  "source": "Matt, 11 Nov 2026 (meta-prompting)",
-  "about": "Get Copilot to check an answer for guesses and out-of-date facts.",
+  "source": "sprint 51",
+  "about": "Find out which of your claims are true, with a source for each.",
   "examples": [
-   "this answer (paste it into a new chat)"
+   "Lightning never strikes the same place twice.",
+   "You lose most body heat through your head."
   ],
-  "note": "Run it in the same chat, then in a new chat with the answer pasted in. A new chat isn't anchored to its own words.",
+  "note": "Check the sources. Copilot can be wrong about what they say.",
   "upload": null,
-  "emoji": "🔎"
+  "emoji": "🧐"
  },
  {
   "id": "p60",
@@ -1964,14 +2326,14 @@
  },
  {
   "id": "x15",
-  "title": "Make a Web Page",
-  "category": "Data and code",
+  "title": "Build a Tiny Tool",
+  "category": "Spreadsheets, data and code",
   "application": "",
   "prompts": [
    {
     "html_id": "x15",
     "label": "",
-    "text": "Build a single-file web page that [counts down the days to my next holiday]. I'm not a developer: give me the complete code and tell me exactly how to open it."
+    "text": "Build a single-file web page that [works out the number of working days between two dates]. I'm not a developer: give me the complete code and tell me exactly how to save and open it."
    }
   ],
   "tip": "",
@@ -1981,9 +2343,9 @@
   "source": "sprint 21",
   "about": "No code needed. Describe it, AI builds it.",
   "examples": [
-   "shows a random lunch idea when I click a button",
-   "works out how many days until Friday",
-   "splits a bill between friends"
+   "splits the bill for a team lunch",
+   "counts the words in text I paste",
+   "picks at random who chairs the meeting"
   ],
   "note": "Save the code as a file ending .html, then double-click it.",
   "upload": null,
@@ -1992,7 +2354,7 @@
  {
   "id": "x16",
   "title": "Why Is My Formula Broken?",
-  "category": "Data and code",
+  "category": "Spreadsheets, data and code",
   "application": "",
   "prompts": [
    {
@@ -2019,14 +2381,14 @@
  },
  {
   "id": "x17",
-  "title": "Fake Data to Practise On",
-  "category": "Data and code",
+  "title": "Safe Practice Data",
+  "category": "Spreadsheets, data and code",
   "application": "",
   "prompts": [
    {
     "html_id": "x17",
     "label": "",
-    "text": "Make a table of 10 made-up [customers with a name, email, region and amount spent] for testing. Make them look realistic but clearly fake: use @example.com for any email."
+    "text": "Make a table of 10 made-up [staff training records: name, team, course, date and score] so I can practise without using real data. Make them realistic but clearly fake, and hide two deliberate mistakes for me to find."
    }
   ],
   "tip": "",
@@ -2034,7 +2396,7 @@
   "why_not": "",
   "turns": "single",
   "source": "sprint 113",
-  "about": "Get fake data, so you never use real data.",
+  "about": "Get made-up data to practise on, with two mistakes to find.",
   "examples": [
    "library books with a title, author and due date",
    "job applicants with a name, role and interview date",
@@ -2046,8 +2408,8 @@
  },
  {
   "id": "x18",
-  "title": "Contacts into a Table",
-  "category": "Data and code",
+  "title": "Messy Text to a Table",
+  "category": "Spreadsheets, data and code",
   "application": "",
   "prompts": [
    {
@@ -2061,7 +2423,7 @@
   "why_not": "",
   "turns": "single",
   "source": "sprint 118",
-  "about": "Turn messy text into a neat contact list.",
+  "about": "Paste an email or notes and get a clean table back.",
   "examples": [
    "a made-up email signature",
    "made-up notes from a phone call"
@@ -2073,7 +2435,7 @@
  {
   "id": "x19",
   "title": "Spot the Mistakes",
-  "category": "Data and code",
+  "category": "Spreadsheets, data and code",
   "application": "",
   "prompts": [
    {
@@ -2101,35 +2463,9 @@
   "emoji": "🕵️"
  },
  {
-  "id": "x25",
-  "title": "Practise SQL",
-  "category": "Data and code",
-  "application": "",
-  "prompts": [
-   {
-    "html_id": "x25",
-    "label": "",
-    "text": "Act as a patient SQL tutor. Here is my table: [orders(order_id, customer_name, order_date, region, amount)]. Set me five practice questions on it, easiest first, one at a time. Wait for my query each time. Then say what is right, fix what is wrong, and explain the correct query clause by clause."
-   }
-  ],
-  "tip": "",
-  "ready": true,
-  "why_not": "",
-  "turns": "single",
-  "source": "Matt, 11 Nov 2026",
-  "about": "AI sets SQL tasks on your table and marks them.",
-  "examples": [
-   "staff(staff_id, name, department, start_date)",
-   "a CREATE TABLE statement of your own"
-  ],
-  "note": "Paste the column names only, never the data in the table.",
-  "upload": null,
-  "emoji": "🗄️"
- },
- {
   "id": "x26",
   "title": "Explore a Spreadsheet",
-  "category": "Data and code",
+  "category": "Spreadsheets, data and code",
   "application": "",
   "prompts": [
    {
@@ -2159,7 +2495,7 @@
  {
   "id": "x27",
   "title": "Check My Spreadsheet",
-  "category": "Data and code",
+  "category": "Spreadsheets, data and code",
   "application": "",
   "prompts": [
    {
@@ -2189,7 +2525,7 @@
  {
   "id": "x29",
   "title": "Themes in Free-Text Feedback",
-  "category": "Data and code",
+  "category": "Spreadsheets, data and code",
   "application": "",
   "prompts": [
    {
@@ -2215,6 +2551,34 @@
    "text": "Upload your Excel file first"
   },
   "emoji": "💬"
+ },
+ {
+  "id": "x48",
+  "title": "Pivot Table, Step by Step",
+  "category": "Spreadsheets, data and code",
+  "application": "",
+  "prompts": [
+   {
+    "html_id": "x48",
+    "label": "",
+    "text": "Step-by-step guide: how do I create an Excel pivot table to analyse [spending by department]? Include a tip for filtering."
+   }
+  ],
+  "tip": "",
+  "ready": true,
+  "why_not": "",
+  "turns": "single",
+  "source": "community, 8 Dec 2026; sprint 99",
+  "about": "Get the steps to build the pivot table you need.",
+  "examples": [
+   "training bookings by month",
+   "complaints by type",
+   "sales by region"
+  ],
+  "note": "",
+  "upload": null,
+  "community": true,
+  "emoji": "🔄"
  },
  {
   "id": "x01",
@@ -2245,7 +2609,7 @@
  },
  {
   "id": "x02",
-  "title": "Choosing Wine",
+  "title": "What to Drink with Dinner",
   "category": "Just for you",
   "application": "",
   "prompts": [
@@ -2353,30 +2717,219 @@
   "emoji": "📮"
  },
  {
-  "id": "x07",
-  "title": "Reality TV Voiceover",
+  "id": "x31",
+  "title": "Questions for My Doctor",
   "category": "Just for you",
   "application": "",
   "prompts": [
    {
-    "html_id": "x07",
+    "html_id": "x31",
     "label": "",
-    "text": "Write a one-minute reality TV voiceover narrating [the office fridge being cleared out] as high drama. Include one confessional-booth quote and end on a cliffhanger."
+    "text": "I am seeing a specialist for [knee pain] after a GP referral. Help me prepare: list 5 questions about treatment options, side effects and timeline. Also suggest what medical records to bring."
    }
   ],
   "tip": "",
   "ready": true,
   "why_not": "",
   "turns": "single",
-  "source": "sprint 11",
-  "about": "Get an ordinary moment narrated as high drama. Just for fun.",
+  "source": "sprint 49",
+  "about": "Get more from your appointment.",
   "examples": [
-   "the queue for the microwave",
-   "a printer jam",
-   "choosing where to go for the team lunch"
+   "migraines",
+   "an underactive thyroid",
+   "back pain"
+  ],
+  "note": "Leave out your name and NHS number.",
+  "upload": null,
+  "emoji": "🩺"
+ },
+ {
+  "id": "x32",
+  "title": "Understand a Diagnosis",
+  "category": "Just for you",
+  "application": "",
+  "prompts": [
+   {
+    "html_id": "x32",
+    "label": "",
+    "text": "Explain [a raised cholesterol result] in plain English: what it is, common causes and typical next steps. List 3 warning signs that need urgent care."
+   }
+  ],
+  "tip": "",
+  "ready": true,
+  "why_not": "",
+  "turns": "single",
+  "source": "sprint 12",
+  "about": "Get a diagnosis or test result explained in plain English.",
+  "examples": [
+   "an underactive thyroid",
+   "low vitamin D",
+   "high blood pressure"
+  ],
+  "note": "Not a substitute for a clinician.",
+  "upload": null,
+  "emoji": "🔬"
+ },
+ {
+  "id": "x33",
+  "title": "Parenting Strategies",
+  "category": "Just for you",
+  "application": "",
+  "prompts": [
+   {
+    "html_id": "x33",
+    "label": "",
+    "text": "Suggest 3 positive reinforcement strategies to help [a 4-year-old who won't stay in bed at night]. Include a script for how to explain the new rule to them."
+   }
+  ],
+  "tip": "",
+  "ready": true,
+  "why_not": "",
+  "turns": "single",
+  "source": "sprint 36",
+  "about": "Get three positive strategies for a parenting problem, with what to say.",
+  "examples": [
+   "a 9-year-old who hates homework",
+   "siblings who keep arguing",
+   "a teenager glued to their phone"
   ],
   "note": "",
   "upload": null,
-  "emoji": "📺"
+  "emoji": "👪"
+ },
+ {
+  "id": "x37",
+  "title": "Compare Two Products",
+  "category": "Just for you",
+  "application": "",
+  "prompts": [
+   {
+    "html_id": "x37",
+    "label": "",
+    "text": "Compare [an air fryer and a slow cooker]. Create a table comparing price, key features, pros, cons and a 'best for' recommendation."
+   }
+  ],
+  "tip": "",
+  "ready": true,
+  "why_not": "",
+  "turns": "single",
+  "source": "sprint 27",
+  "about": "Get two products compared in a table before you buy.",
+  "examples": [
+   "an e-bike and an electric scooter",
+   "two family tents",
+   "a Kindle and a tablet"
+  ],
+  "note": "Prices change. Check them before you buy.",
+  "upload": null,
+  "emoji": "🛒"
+ },
+ {
+  "id": "x40",
+  "title": "Monthly Budget",
+  "category": "Just for you",
+  "application": "",
+  "prompts": [
+   {
+    "html_id": "x40",
+    "label": "",
+    "text": "Create a monthly budget template for a take-home pay of [£2,100] a month. Use the 50/30/20 rule (needs, wants, savings). List specific categories for needs, wants and savings."
+   }
+  ],
+  "tip": "",
+  "ready": true,
+  "why_not": "",
+  "turns": "single",
+  "source": "sprint 31",
+  "about": "Get a simple monthly budget from your take-home pay.",
+  "examples": [
+   "£1,650",
+   "£2,800",
+   "£3,400"
+  ],
+  "note": "A starting point, not financial advice.",
+  "upload": null,
+  "emoji": "💷"
+ },
+ {
+  "id": "x41",
+  "title": "Team Ice-Breaker",
+  "category": "Just for you",
+  "application": "",
+  "prompts": [
+   {
+    "html_id": "x41",
+    "label": "",
+    "text": "Write a humorous, work-appropriate story about [the office printer] to use as a team meeting ice-breaker. Include 3 puns."
+   }
+  ],
+  "tip": "",
+  "ready": true,
+  "why_not": "",
+  "turns": "single",
+  "source": "sprint 3",
+  "about": "Get a light opener for your next team meeting.",
+  "examples": [
+   "the queue for the microwave",
+   "Monday morning emails",
+   "the shared fridge"
+  ],
+  "note": "",
+  "upload": null,
+  "emoji": "😂"
+ },
+ {
+  "id": "x42",
+  "title": "Kitchen Science for Kids",
+  "category": "Just for you",
+  "application": "",
+  "prompts": [
+   {
+    "html_id": "x42",
+    "label": "",
+    "text": "Suggest 5 educational activities for [a 6-year-old] using only items found in a standard kitchen. Each must teach a science or maths concept."
+   }
+  ],
+  "tip": "",
+  "ready": true,
+  "why_not": "",
+  "turns": "single",
+  "source": "sprint 102",
+  "about": "Get five learning activities for a child, using what is in the kitchen.",
+  "examples": [
+   "a 4-year-old",
+   "a 9-year-old",
+   "two children aged 5 and 8"
+  ],
+  "note": "",
+  "upload": null,
+  "emoji": "🥄"
+ },
+ {
+  "id": "x51",
+  "title": "Family History Next Steps",
+  "category": "Just for you",
+  "application": "",
+  "prompts": [
+   {
+    "html_id": "x51",
+    "label": "",
+    "text": "I'm researching my family history. I know [my great-grandfather was born about 1890 in Merthyr Tydfil and worked as a miner]. Suggest the five records to look for next, where to find each one and what it could tell me."
+   }
+  ],
+  "tip": "",
+  "ready": true,
+  "why_not": "",
+  "turns": "single",
+  "source": "community, 8 Dec 2026",
+  "about": "Get the next five records to look for in your family tree.",
+  "examples": [
+   "my grandmother came to Cardiff from Cork in the 1920s",
+   "an ancestor served in the Navy in 1916"
+  ],
+  "note": "Leave out living relatives' details.",
+  "upload": null,
+  "community": true,
+  "emoji": "🌳"
  }
 ]

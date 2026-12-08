@@ -5,7 +5,8 @@ import type { Prompt } from '../../../shared/types';
 // one source of their wording; nothing is retyped here.
 export type Category =
   | 'Start here' | 'Write and rewrite' | 'Think it through' | 'Learn and explain'
-  | 'Organise information' | "Learn AI's limits" | 'Data and code' | 'Just for you';
+  | 'Get better at prompting'
+  | 'Organise information' | "Learn AI's limits" | 'Spreadsheets, data and code' | 'Just for you';
 
 export interface UseCase {
   id: string; // the leaderboard's prompt id, such as p01 or x03
