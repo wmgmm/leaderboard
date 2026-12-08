@@ -2386,14 +2386,14 @@
  },
  {
   "id": "x15",
-  "title": "Vibe Coding: Build a Tool",
+  "title": "Build a Mini Tool",
   "category": "Spreadsheets, data and code",
   "application": "",
   "prompts": [
    {
     "html_id": "x15",
     "label": "",
-    "text": "Build a single-file web page that [asks five yes/no questions and tells me which route an application should take]. I'm not a developer: give me the complete code and tell me exactly how to save and open it."
+    "text": "Build a mini tool for [contact-centre staff who take Blue Badge calls]: a user-centric, single-file web app with a traffic-light result. Keep the reading level low so anyone can use it. Include only what is useful, and use only the rules on the page I've uploaded. I'm not a developer: give me the complete code and tell me how to save and open it."
    }
   ],
   "tip": "",
@@ -2401,11 +2401,11 @@
   "why_not": "",
   "turns": "single",
   "source": "sprint 21",
-  "about": "Describe a small tool and AI builds it. No coding needed.",
+  "about": "Say who it is for and AI builds a simple decision tool. No coding needed.",
   "examples": [
-   "checks if a request needs manager approval",
-   "works out which form someone needs",
-   "scores a risk as low, medium or high"
+   "staff checking if a request needs approval",
+   "new starters choosing the right form",
+   "managers scoring a risk"
   ],
   "note": "Save the code as a file ending .html, then double-click it. Test it against the policy before anyone relies on it.",
   "upload": {
