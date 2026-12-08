@@ -77,6 +77,8 @@ export interface Prompt {
   turns: 'single' | 'multi';
   /** True for a prompt a member of staff shared, added to the sprint after review. Tagged on the pages. */
   community?: true;
+  /** Phrases in the prompt to draw in bold, besides the [bracket]. The copied text stays plain. */
+  bold?: string[];
 }
 
 /**

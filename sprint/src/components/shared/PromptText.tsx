@@ -2,13 +2,17 @@
  * A prompt with its [bracket] in bold: the bracket is the only part to change,
  * so it should be the part the eye lands on. Same rule as the try-it page.
  */
-export function PromptText({ text }: { text: string }) {
+export function PromptText({ text, bold = [] }: { text: string; bold?: string[] }) {
+  const phrases = bold.map(b => b.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+  const pattern = new RegExp('(' + ['\\[[^\\]]*\\]', ...phrases].join('|') + ')');
   return (
     <>
-      {text.split(/(\[[^\]]*\])/).map((part, i) =>
+      {text.split(pattern).filter(Boolean).map((part, i) =>
         part.startsWith('[')
           ? <strong key={i} style={{ color: 'var(--apple-blue-dark)', fontWeight: 700 }}>{part}</strong>
-          : part
+          : bold.includes(part)
+            ? <strong key={i} style={{ fontWeight: 700 }}>{part}</strong> // a stressed phrase: bold, but not the blue of the part to swap
+            : part
       )}
     </>
   );

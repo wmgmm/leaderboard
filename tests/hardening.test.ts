@@ -1,4 +1,4 @@
-import { beforeAll, describe, expect, it } from 'vitest';
+import { beforeAll, describe, expect, it, vi } from 'vitest';
 import { createApp } from '../server/app';
 import { openDb } from '../server/db';
 import type { Db } from '../server/db';
@@ -103,6 +103,10 @@ describe('removing community prompts', () => {
 
 describe('a vote that hits the limit for a network', () => {
   it('is answered as "try later" (503), which browsers hold and send again, never as a refusal', async () => {
+    // The limit is counted per clock minute. Hold the clock still, or a run that crosses a
+    // minute boundary resets the count and the 503 never comes (it failed the Pages build on 8 Dec).
+    const frozen = Date.now();
+    const clock = vi.spyOn(Date, 'now').mockReturnValue(frozen);
     const busy = createApp(await openDb(), KEY);
     const made = await busy.request('/api/sessions', json('POST', { name: 'Busy room', promptIds: ['p01', 'p02'] }, auth));
     const { code } = (await made.json()) as { code: string };
@@ -111,6 +115,7 @@ describe('a vote that hits the limit for a network', () => {
     expect((await vote(1)).status).toBe(503);
     // The same for a prompt shared in that minute: held and sent again, not thrown away.
     expect((await busy.request('/api/community', json('POST', { voter: 'voter-busy1', purpose: 'Shared in a busy minute' }))).status).toBe(503);
+    clock.mockRestore();
   }, 60000);
 
   it('leaves room for 60 people swiping a card a second, and for everyone sending at once after an outage', () => {

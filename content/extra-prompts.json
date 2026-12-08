@@ -68,7 +68,7 @@
  },
  {
   "id": "x08",
-  "category": "Get better at prompting",
+  "category": "Learning about AI",
   "source": "sprint 54",
   "title": "What Could Copilot Do for My Job?",
   "text": "I'm [a team administrator]. Suggest five tasks Copilot could speed up, with an example prompt for each. Flag anything I shouldn't paste in.",
@@ -96,7 +96,7 @@
  },
  {
   "id": "x10",
-  "category": "Get better at prompting",
+  "category": "Learning about AI",
   "source": "sprint 73",
   "title": "Fix My Prompt",
   "text": "My prompt didn't give me what I wanted. Rewrite it so that it does. Give me the improved prompt first, then a short list of what you changed and why.\nMy prompt: [PASTE YOUR PROMPT]\nWhat I got: [PASTE THE REPLY, OR DESCRIBE IT]\nWhat I wanted: [DESCRIBE A GOOD ANSWER]",
@@ -259,7 +259,7 @@
  },
  {
   "id": "x21",
-  "category": "Get better at prompting",
+  "category": "Learning about AI",
   "source": "Matt, 11 Nov 2026 (meta-prompting)",
   "title": "Write the Prompt for Me",
   "text": "I want Copilot to help me [write a monthly update for my team]. Write the best prompt for that. Include a role, the context you need from me and the format. Mark the gaps I need to fill in CAPITALS.",
@@ -273,7 +273,7 @@
  },
  {
   "id": "x22",
-  "category": "Get better at prompting",
+  "category": "Learning about AI",
   "source": "Matt, 11 Nov 2026 (meta-prompting)",
   "title": "Mark Your Own Work",
   "text": "Check [your last answer]. List anything that was guessed, anything that could be out of date, and the one thing I should verify myself. Then give me a corrected version.",
@@ -422,7 +422,7 @@
   "about": "Get more from your appointment.",
   "try": [
    "migraines",
-   "an underactive thyroid",
+   "a frozen shoulder",
    "back pain"
   ],
   "note": "Leave out your name and NHS number."
@@ -439,7 +439,7 @@
    "low vitamin D",
    "high blood pressure"
   ],
-  "note": "Not a substitute for a clinician."
+  "note": "Not a substitute for a clinician. Leave out your name and NHS number."
  },
  {
   "id": "x33",
@@ -456,7 +456,7 @@
  },
  {
   "id": "x34",
-  "category": "Learn AI's limits",
+  "category": "Learning about AI",
   "source": "sprint 51",
   "title": "Fact-Check My Claims",
   "text": "I'm making these claims: [We only use 10% of our brains. Goldfish have a three-second memory.] For each, say if it's accurate, misleading or false, give the corrected fact, and name a source I can check. Say if you're unsure.",
@@ -509,7 +509,7 @@
  },
  {
   "id": "x38",
-  "category": "Learn and explain",
+  "category": "Learning about AI",
   "source": "sprint 6",
   "title": "What Could I Automate?",
   "text": "I want to automate [sending the weekly rota reminder]. Map it as a workflow: trigger, steps, tools and human check. Flag which steps are safe to fully automate and which need me.",
@@ -711,5 +711,26 @@
   ],
   "note": "Leave out living relatives' details.",
   "community": true
+ },
+ {
+  "id": "x52",
+  "category": "Write and rewrite",
+  "source": "Matt, 8 Dec 2026",
+  "title": "Polish My Text",
+  "text": "Polish the text below for [clarity and a quick reply]. Use my words: keep my meaning and my voice, and change as little as you can. Then list what you changed. My text:",
+  "about": "Get your own email or document tidied up, without losing your voice.",
+  "try": [
+   "a warmer tone",
+   "a senior audience",
+   "half the length"
+  ],
+  "upload": {
+   "icon": "file",
+   "text": "Paste your email, or upload the document"
+  },
+  "note": "Remove names and anything confidential first.",
+  "bold": [
+   "Use my words:"
+  ]
  }
 ]

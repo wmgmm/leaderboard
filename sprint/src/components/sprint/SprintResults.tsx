@@ -109,7 +109,7 @@ export function SprintResults() {
                     )}
                     {uc.note && <p className="tip">{uc.note}</p>}
                   </div>
-                  <div className="prompt-box"><PromptText text={uc.prompt} /></div>
+                  <div className="prompt-box"><PromptText text={uc.prompt} bold={uc.bold} /></div>
                   <button
                     type="button"
                     onClick={() => copyPrompt(uc.id, uc.prompt)}

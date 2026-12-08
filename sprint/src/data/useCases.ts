@@ -5,8 +5,7 @@ import type { Prompt } from '../../../shared/types';
 // one source of their wording; nothing is retyped here.
 export type Category =
   | 'Start here' | 'Write and rewrite' | 'Think it through' | 'Learn and explain'
-  | 'Get better at prompting'
-  | 'Organise information' | "Learn AI's limits" | 'Spreadsheets, data and code' | 'Just for you';
+  | 'Organise information' | 'Learning about AI' | 'Spreadsheets, data and code' | 'Just for you';
 
 export interface UseCase {
   id: string; // the leaderboard's prompt id, such as p01 or x03
@@ -18,6 +17,7 @@ export interface UseCase {
   note: string; // one line the person needs, such as a caveat; often empty
   upload?: { icon: 'photo' | 'file' | 'sheet' | 'mic'; text: string } | null; // a short "or upload this" hint
   community?: true; // shared by a member of staff, added after review
+  bold?: string[]; // phrases to draw in bold besides the [bracket]
 }
 
 export const useCases: UseCase[] = (prompts as unknown as Prompt[])
@@ -32,4 +32,5 @@ export const useCases: UseCase[] = (prompts as unknown as Prompt[])
     note: p.note,
     upload: p.upload,
     ...(p.community ? { community: true as const } : {}),
+    ...(p.bold ? { bold: p.bold } : {}),
   }));

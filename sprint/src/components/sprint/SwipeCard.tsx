@@ -285,7 +285,7 @@ export function SwipeCard() {
               className="my-auto text-sm md:text-lg md:[@media(max-height:46em)]:text-base leading-relaxed whitespace-pre-line"
               style={{ color: 'var(--text-primary)', textWrap: 'pretty' }}
             >
-              <PromptText text={card.prompt} />
+              <PromptText text={card.prompt} bold={card.bold} />
             </p>
           </div>
           {/* A prompt longer than its box: say so, or people vote on half of it. */}

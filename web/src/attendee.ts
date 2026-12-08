@@ -169,7 +169,7 @@ function showSession(session: SessionInfo, prompts: Prompt[], mine: Record<strin
         badge),
       el('div', { class: 'details-content' },
         describe(prompt),
-        promptBody(text),
+        promptBody(text, prompt.bold),
         el('div', { class: 'action-bar' }, copy, verdict),
         status));
     if (i === 0) details.open = true;

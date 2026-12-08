@@ -97,11 +97,18 @@ export function el<K extends keyof HTMLElementTagNameMap>(
   return node;
 }
 
+/** Splits a prompt into plain and bold parts: the [bracket], and any phrase a card asks to stress. */
+export function boldParts(text: string, bold: string[] = []): { text: string; bold: boolean }[] {
+  const phrases = bold.map(b => b.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+  const pattern = new RegExp('(' + ['\\[[^\\]]*\\]', ...phrases].join('|') + ')');
+  return text.split(pattern).filter(Boolean).map(part => ({ text: part, bold: part.startsWith('[') || bold.includes(part) }));
+}
+
 /** The [bracketed] part is the bit to swap, so it is shown in bold, as on the workshop page. */
-export function promptBody(text: string): HTMLElement {
+export function promptBody(text: string, bold: string[] = []): HTMLElement {
   const box = el('div', { class: 'prompt-box' });
-  for (const part of text.split(/(\[[^\]]*\])/)) {
-    box.append(part.startsWith('[') ? el('strong', {}, part) : part);
+  for (const part of boldParts(text, bold)) {
+    box.append(part.bold ? el('strong', {}, part.text) : part.text);
   }
   return box;
 }

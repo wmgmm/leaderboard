@@ -122,8 +122,7 @@ TITLE_FIXES.update({
     'limit-logic': ('Limit Test: The Impossible Rota', 'Can It Spot the Impossible?'),
 })
 REVIEW_2026_12_08 = {
-    'bank-trade-off': [('text', 'Evaluate [', 'We plan to ['),
-                       ('text', ' Give me only a two-column table: what the organisation gains, and what it costs the people using the service (not money).',
+    'bank-trade-off': [('text', ' Give me only a two-column table: what the organisation gains, and what it costs the people using the service (not money).',
                         ' Give me a two-column table: what the organisation gains, and what it costs the people who use the service (not money). Then name the group hit hardest and one way to soften it.')],
     'how-will-this-land': [('text', ' Read it as a new starter, a busy manager, a sceptic and someone on a phone. Give one sentence each on how it lands, then write a better version.',
                             ' Read it as a new starter, a busy manager and a sceptic. Give one line each on how it lands. Then rewrite it so all three would accept it.')],
@@ -131,7 +130,8 @@ REVIEW_2026_12_08 = {
                            ' Group them into themes with a count for each. Then give three ideas we could act on this month.')],
     'bank-criteria': [('text', ' Show the weights as percentages adding up to 100.',
                        ' Show the weights as percentages adding up to 100. Then show me how to score two suppliers with it.')],
-    'bank-raid': [('text', ' Columns: Type (Risk, Assumption, Issue or Dependency), Description, Trigger, Mitigation, Owner.',
+    'bank-raid': [('text', 'into a project log table: ', 'into a risk table: '),
+                  ('text', ' Columns: Type (Risk, Assumption, Issue or Dependency), Description, Trigger, Mitigation, Owner.',
                    ' Columns: What could go wrong, How likely, What we would do about it, Who owns it.')],
 }
 for _id, _fixes in REVIEW_2026_12_08.items():
@@ -163,7 +163,8 @@ page = SRC.read_text(encoding='utf-8')
 panel = page[page.index('id="tab-exercises"'):]
 # Section names that differ from the workshop draft. Matt, 10 Nov 2026: every prompt in
 # this section is about a limit of AI, so the name says so.
-SECTION_FIXES = {"Check the AI's work": "Learn AI's limits"}
+# 2026-12-08, Matt: one section for everything about the tool itself, its limits and how to prompt it.
+SECTION_FIXES = {"Check the AI's work": 'Learning about AI'}
 
 prompts, category = [], None
 for m in re.finditer(r'<div class="eyebrow"[^>]*>(.*?)</div>|<details.*?</details>', panel, re.S):
@@ -209,7 +210,6 @@ SECTIONS = []
 for p in prompts:
     if p['category'] not in SECTIONS:
         SECTIONS.append(p['category'])
-SECTIONS.insert(SECTIONS.index('Learn and explain') + 1, 'Get better at prompting')
 SECTIONS += ['Spreadsheets, data and code', 'Just for you']
 for extra in json.loads((ROOT / 'content' / 'extra-prompts.json').read_text(encoding='utf-8')):
     assert extra['category'] in SECTIONS and len(extra['try']) <= 3, extra['id']
@@ -224,6 +224,10 @@ for extra in json.loads((ROOT / 'content' / 'extra-prompts.json').read_text(enco
     if 'community' in extra:
         assert extra['community'] is True, 'community must be true or absent: %s' % extra['id']
         prompts[-1]['community'] = True
+    # Phrases Matt wants stressed in bold on the card. The text itself stays plain, so Copy is unchanged.
+    if 'bold' in extra:
+        assert all(extra['text'].count(b) == 1 for b in extra['bold']), 'bold phrase not in the text: %s' % extra['id']
+        prompts[-1]['bold'] = extra['bold']
 assert len({p['id'] for p in prompts}) == len(prompts), 'duplicate prompt id'
 
 # Matt, 11 Nov 2026: the workshop is for all staff in any organisation (admin, research,

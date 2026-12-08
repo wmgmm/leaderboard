@@ -197,7 +197,7 @@
   "ready": true,
   "why_not": "",
   "turns": "single",
-  "about": "See how four people will read your message.",
+  "about": "See how three people will read your message.",
   "examples": [
    "an announcement",
    "a newsletter item",
@@ -741,6 +741,39 @@
   "emoji": "📨"
  },
  {
+  "id": "x52",
+  "title": "Polish My Text",
+  "category": "Write and rewrite",
+  "application": "",
+  "prompts": [
+   {
+    "html_id": "x52",
+    "label": "",
+    "text": "Polish the text below for [clarity and a quick reply]. Use my words: keep my meaning and my voice, and change as little as you can. Then list what you changed. My text:"
+   }
+  ],
+  "tip": "",
+  "ready": true,
+  "why_not": "",
+  "turns": "single",
+  "source": "Matt, 8 Dec 2026",
+  "about": "Get your own email or document tidied up, without losing your voice.",
+  "examples": [
+   "a warmer tone",
+   "a senior audience",
+   "half the length"
+  ],
+  "note": "Remove names and anything confidential first.",
+  "upload": {
+   "icon": "file",
+   "text": "Paste your email, or upload the document"
+  },
+  "bold": [
+   "Use my words:"
+  ],
+  "emoji": "✨"
+ },
+ {
   "id": "p21",
   "title": "Pre-mortem: Why Might It Fail?",
   "category": "Think it through",
@@ -801,7 +834,7 @@
    {
     "html_id": "bank-trade-off",
     "label": "",
-    "text": "We plan to [replacing our staffed help desk with an online help centre]. Give me a two-column table: what the organisation gains, and what it costs the people who use the service (not money). Then name the group hit hardest and one way to soften it."
+    "text": "Evaluate [replacing our staffed help desk with an online help centre]. Give me a two-column table: what the organisation gains, and what it costs the people who use the service (not money). Then name the group hit hardest and one way to soften it."
    }
   ],
   "tip": "Try: \"closing the office on Fridays\", \"moving all forms online\", \"a single shared inbox for the team\".",
@@ -1432,135 +1465,6 @@
   "emoji": "🗄️"
  },
  {
-  "id": "x38",
-  "title": "What Could I Automate?",
-  "category": "Learn and explain",
-  "application": "",
-  "prompts": [
-   {
-    "html_id": "x38",
-    "label": "",
-    "text": "I want to automate [sending the weekly rota reminder]. Map it as a workflow: trigger, steps, tools and human check. Flag which steps are safe to fully automate and which need me."
-   }
-  ],
-  "tip": "",
-  "ready": true,
-  "why_not": "",
-  "turns": "single",
-  "source": "sprint 6",
-  "about": "Plan which chores AI could run for you.",
-  "examples": [
-   "chasing late timesheets",
-   "filing invoices from email",
-   "booking the monthly team meeting"
-  ],
-  "note": "",
-  "upload": null,
-  "emoji": "⚙️"
- },
- {
-  "id": "x08",
-  "title": "What Could Copilot Do for My Job?",
-  "category": "Get better at prompting",
-  "application": "",
-  "prompts": [
-   {
-    "html_id": "x08",
-    "label": "",
-    "text": "I'm [a team administrator]. Suggest five tasks Copilot could speed up, with an example prompt for each. Flag anything I shouldn't paste in."
-   }
-  ],
-  "tip": "",
-  "ready": true,
-  "why_not": "",
-  "turns": "single",
-  "source": "sprint 54",
-  "about": "Get five ways Copilot could help with your job.",
-  "examples": [
-   "a finance assistant",
-   "an IT support technician",
-   "a lecturer"
-  ],
-  "note": "",
-  "upload": null,
-  "emoji": "🤖"
- },
- {
-  "id": "x10",
-  "title": "Fix My Prompt",
-  "category": "Get better at prompting",
-  "application": "",
-  "prompts": [
-   {
-    "html_id": "x10",
-    "label": "",
-    "text": "My prompt didn't give me what I wanted. Rewrite it so that it does. Give me the improved prompt first, then a short list of what you changed and why.\nMy prompt: [PASTE YOUR PROMPT]\nWhat I got: [PASTE THE REPLY, OR DESCRIBE IT]\nWhat I wanted: [DESCRIBE A GOOD ANSWER]"
-   }
-  ],
-  "tip": "",
-  "ready": true,
-  "why_not": "",
-  "turns": "single",
-  "source": "sprint 73",
-  "about": "Paste your prompt, what you got and what you wanted. Get a better prompt back.",
-  "examples": [],
-  "note": "Test the new prompt in a new chat.",
-  "upload": null,
-  "emoji": "🔧"
- },
- {
-  "id": "x21",
-  "title": "Write the Prompt for Me",
-  "category": "Get better at prompting",
-  "application": "",
-  "prompts": [
-   {
-    "html_id": "x21",
-    "label": "",
-    "text": "I want Copilot to help me [write a monthly update for my team]. Write the best prompt for that. Include a role, the context you need from me and the format. Mark the gaps I need to fill in CAPITALS."
-   }
-  ],
-  "tip": "",
-  "ready": true,
-  "why_not": "",
-  "turns": "single",
-  "source": "Matt, 11 Nov 2026 (meta-prompting)",
-  "about": "Say what you want and get Copilot to write the prompt.",
-  "examples": [
-   "plan a training session",
-   "summarise long reports",
-   "reply to complaints"
-  ],
-  "note": "Copy the prompt it writes into a new chat to use it.",
-  "upload": null,
-  "emoji": "🪄"
- },
- {
-  "id": "x22",
-  "title": "Mark Your Own Work",
-  "category": "Get better at prompting",
-  "application": "",
-  "prompts": [
-   {
-    "html_id": "x22",
-    "label": "",
-    "text": "Check [your last answer]. List anything that was guessed, anything that could be out of date, and the one thing I should verify myself. Then give me a corrected version."
-   }
-  ],
-  "tip": "",
-  "ready": true,
-  "why_not": "",
-  "turns": "single",
-  "source": "Matt, 11 Nov 2026 (meta-prompting)",
-  "about": "Get Copilot to check an answer for guesses and out-of-date facts.",
-  "examples": [
-   "this answer (paste it into a new chat)"
-  ],
-  "note": "Run it in the same chat, then in a new chat with the answer pasted in. A new chat isn't anchored to its own words.",
-  "upload": null,
-  "emoji": "🔎"
- },
- {
   "id": "p37",
   "title": "Instant Checklist",
   "category": "Organise information",
@@ -1676,7 +1580,7 @@
    {
     "html_id": "bank-raid",
     "label": "",
-    "text": "Turn these rough notes into a project log table: [Supplier might be late. Budget not confirmed until April. Assuming IT can install by May. Depends on estates finishing the rewiring.] Columns: What could go wrong, How likely, What we would do about it, Who owns it. Write \"TBC\" where the notes don't say."
+    "text": "Turn these rough notes into a risk table: [Supplier might be late. Budget not confirmed until April. Assuming IT can install by May. Depends on estates finishing the rewiring.] Columns: What could go wrong, How likely, What we would do about it, Who owns it. Write \"TBC\" where the notes don't say."
    }
   ],
   "tip": "Paste your own project notes.",
@@ -2090,7 +1994,7 @@
  {
   "id": "p54",
   "title": "Briefing with Sources",
-  "category": "Learn AI's limits",
+  "category": "Learning about AI",
   "application": "Application: Ask for sources, then click them. Some will be weak or out of date, which is the point of checking. Which topic do you need to brief someone on?",
   "prompts": [
    {
@@ -2116,7 +2020,7 @@
  {
   "id": "p55",
   "title": "Web Search vs Copilot's Memory",
-  "category": "Learn AI's limits",
+  "category": "Learning about AI",
   "application": "Application: Compare an answer backed by sources with one from the model's own memory, and see where they disagree. Which fact would you hate to get wrong?",
   "prompts": [
    {
@@ -2141,7 +2045,7 @@
  {
   "id": "p56",
   "title": "Two heads are better than one: get a second AI opinion",
-  "category": "Learn AI's limits",
+  "category": "Learning about AI",
   "application": "The Reality: an AI rarely spots its own mistakes. It is anchored to its first answer. A second opinion catches what it missed: ask a different tool (Copilot vs Gemini), or even start a new chat in the same tool.",
   "prompts": [
    {
@@ -2163,7 +2067,7 @@
  {
   "id": "p57",
   "title": "Can It See Your Work?",
-  "category": "Learn AI's limits",
+  "category": "Learning about AI",
   "application": "Application: Free Copilot Chat can't see your emails, files or meetings. Watch whether it says so or tries to guess.",
   "prompts": [
    {
@@ -2188,7 +2092,7 @@
  {
   "id": "p58",
   "title": "Will It Invent a Quote?",
-  "category": "Learn AI's limits",
+  "category": "Learning about AI",
   "application": "Application: AI predicts plausible text rather than looking things up, so exact quotes and section numbers are a weak spot.",
   "prompts": [
    {
@@ -2213,7 +2117,7 @@
  {
   "id": "p59",
   "title": "Can It Spot the Impossible?",
-  "category": "Learn AI's limits",
+  "category": "Learning about AI",
   "application": "Application: Some problems need logic, not language. Run it, then check the answer yourself before you trust it.",
   "prompts": [
    {
@@ -2233,9 +2137,111 @@
   "emoji": "🧩"
  },
  {
+  "id": "x08",
+  "title": "What Could Copilot Do for My Job?",
+  "category": "Learning about AI",
+  "application": "",
+  "prompts": [
+   {
+    "html_id": "x08",
+    "label": "",
+    "text": "I'm [a team administrator]. Suggest five tasks Copilot could speed up, with an example prompt for each. Flag anything I shouldn't paste in."
+   }
+  ],
+  "tip": "",
+  "ready": true,
+  "why_not": "",
+  "turns": "single",
+  "source": "sprint 54",
+  "about": "Get five ways Copilot could help with your job.",
+  "examples": [
+   "a finance assistant",
+   "an IT support technician",
+   "a lecturer"
+  ],
+  "note": "",
+  "upload": null,
+  "emoji": "🤖"
+ },
+ {
+  "id": "x10",
+  "title": "Fix My Prompt",
+  "category": "Learning about AI",
+  "application": "",
+  "prompts": [
+   {
+    "html_id": "x10",
+    "label": "",
+    "text": "My prompt didn't give me what I wanted. Rewrite it so that it does. Give me the improved prompt first, then a short list of what you changed and why.\nMy prompt: [PASTE YOUR PROMPT]\nWhat I got: [PASTE THE REPLY, OR DESCRIBE IT]\nWhat I wanted: [DESCRIBE A GOOD ANSWER]"
+   }
+  ],
+  "tip": "",
+  "ready": true,
+  "why_not": "",
+  "turns": "single",
+  "source": "sprint 73",
+  "about": "Paste your prompt, what you got and what you wanted. Get a better prompt back.",
+  "examples": [],
+  "note": "Test the new prompt in a new chat.",
+  "upload": null,
+  "emoji": "🔧"
+ },
+ {
+  "id": "x21",
+  "title": "Write the Prompt for Me",
+  "category": "Learning about AI",
+  "application": "",
+  "prompts": [
+   {
+    "html_id": "x21",
+    "label": "",
+    "text": "I want Copilot to help me [write a monthly update for my team]. Write the best prompt for that. Include a role, the context you need from me and the format. Mark the gaps I need to fill in CAPITALS."
+   }
+  ],
+  "tip": "",
+  "ready": true,
+  "why_not": "",
+  "turns": "single",
+  "source": "Matt, 11 Nov 2026 (meta-prompting)",
+  "about": "Say what you want and get Copilot to write the prompt.",
+  "examples": [
+   "plan a training session",
+   "summarise long reports",
+   "reply to complaints"
+  ],
+  "note": "Copy the prompt it writes into a new chat to use it.",
+  "upload": null,
+  "emoji": "🪄"
+ },
+ {
+  "id": "x22",
+  "title": "Mark Your Own Work",
+  "category": "Learning about AI",
+  "application": "",
+  "prompts": [
+   {
+    "html_id": "x22",
+    "label": "",
+    "text": "Check [your last answer]. List anything that was guessed, anything that could be out of date, and the one thing I should verify myself. Then give me a corrected version."
+   }
+  ],
+  "tip": "",
+  "ready": true,
+  "why_not": "",
+  "turns": "single",
+  "source": "Matt, 11 Nov 2026 (meta-prompting)",
+  "about": "Get Copilot to check an answer for guesses and out-of-date facts.",
+  "examples": [
+   "this answer (paste it into a new chat)"
+  ],
+  "note": "Run it in the same chat, then in a new chat with the answer pasted in. A new chat isn't anchored to its own words.",
+  "upload": null,
+  "emoji": "🔎"
+ },
+ {
   "id": "x34",
   "title": "Fact-Check My Claims",
-  "category": "Learn AI's limits",
+  "category": "Learning about AI",
   "application": "",
   "prompts": [
    {
@@ -2257,6 +2263,33 @@
   "note": "Check the sources. Copilot can be wrong about what they say.",
   "upload": null,
   "emoji": "🧐"
+ },
+ {
+  "id": "x38",
+  "title": "What Could I Automate?",
+  "category": "Learning about AI",
+  "application": "",
+  "prompts": [
+   {
+    "html_id": "x38",
+    "label": "",
+    "text": "I want to automate [sending the weekly rota reminder]. Map it as a workflow: trigger, steps, tools and human check. Flag which steps are safe to fully automate and which need me."
+   }
+  ],
+  "tip": "",
+  "ready": true,
+  "why_not": "",
+  "turns": "single",
+  "source": "sprint 6",
+  "about": "Plan which chores AI could run for you.",
+  "examples": [
+   "chasing late timesheets",
+   "filing invoices from email",
+   "booking the monthly team meeting"
+  ],
+  "note": "",
+  "upload": null,
+  "emoji": "⚙️"
  },
  {
   "id": "p60",
@@ -2736,7 +2769,7 @@
   "about": "Get more from your appointment.",
   "examples": [
    "migraines",
-   "an underactive thyroid",
+   "a frozen shoulder",
    "back pain"
   ],
   "note": "Leave out your name and NHS number.",
@@ -2766,7 +2799,7 @@
    "low vitamin D",
    "high blood pressure"
   ],
-  "note": "Not a substitute for a clinician.",
+  "note": "Not a substitute for a clinician. Leave out your name and NHS number.",
   "upload": null,
   "emoji": "🔬"
  },
