@@ -4,7 +4,6 @@ import { useAppStore } from '../../store/useAppStore';
 import { CATEGORIES } from '../../data/categories';
 import { useCases } from '../../data/useCases';
 import { TRY_IT_URL } from '../../lib/session';
-import { SPRINT_CARDS } from '../../lib/constants';
 
 // The page's own HTML already shows the title while the script loads, so the very first
 // screen appears as it is, with no fade: fading in would make the title blink.
@@ -60,7 +59,7 @@ export function LandingPage() {
           style={{ color: 'var(--text-secondary)' }}
         >
           {rated === 0
-            ? `You'll see ${SPRINT_CARDS} short prompts, one at a time. For each, tap a face: would you use it?`
+            ? "You'll see AI usage cases, one at a time. For each, rate if you would find it useful."
             : `You've voted on ${rated === useCases.length ? 'all ' + rated : rated + ' of ' + useCases.length}. Got a prompt of your own? Share it.`}
         </motion.p>
 
@@ -82,40 +81,30 @@ export function LandingPage() {
           transition={{ delay: 0.4, duration: 0.4 }}
           className="flex flex-col sm:flex-row sm:flex-wrap sm:justify-center gap-4"
         >
-          {/* A red arrow points at the button to press next: the sprint on a first visit,
-              sharing a prompt of their own once they have done a sprint. */}
+          {/* The sprint is always the first button, and the red arrow always points at it
+              (Matt, 8 Dec 2026). */}
           <div className="relative flex flex-col">
-            {!returning && (
-              <svg className="start-arrow" viewBox="0 0 24 32" aria-hidden="true">
-                <path d="M12 2v24M3 18l9 10 9-10" />
-              </svg>
-            )}
+            <svg className="start-arrow" viewBox="0 0 24 32" aria-hidden="true">
+              <path d="M12 2v24M3 18l9 10 9-10" />
+            </svg>
             <motion.button
               whileTap={{ scale: 0.96 }}
               whileHover={{ scale: 1.02 }}
               onClick={() => initSprint(true)}
-              // The solid blue button is the one the arrow points at: the sprint first, sharing after.
-              className={`${returning ? 'btn-secondary' : 'btn-primary'} px-8 py-3.5 text-sm`}
-              style={returning ? undefined : { boxShadow: '0 2px 12px rgba(0, 113, 227, 0.35)' }}
+              className="btn-primary px-8 py-3.5 text-sm"
+              style={{ boxShadow: '0 2px 12px rgba(0, 113, 227, 0.35)' }}
             >
-              Start (5 minutes)
+              Start 5 min sprint
             </motion.button>
           </div>
 
-          {/* Share a prompt of their own straight away, without doing the sprint first. Once they
-              have sprinted it comes first, so its arrow has clear space above it on a phone. */}
-          <div className={`relative flex flex-col ${returning ? 'order-first' : ''}`}>
-            {returning && (
-              <svg className="start-arrow" viewBox="0 0 24 32" aria-hidden="true">
-                <path d="M12 2v24M3 18l9 10 9-10" />
-              </svg>
-            )}
+          {/* Share a prompt of their own straight away, without doing the sprint first */}
+          <div className="relative flex flex-col">
             <motion.button
               whileTap={{ scale: 0.96 }}
               whileHover={{ scale: 1.02 }}
               onClick={openShare}
-              className={`${returning ? 'btn-primary' : 'btn-secondary'} px-8 py-3.5 text-sm`}
-              style={returning ? { boxShadow: '0 2px 12px rgba(0, 113, 227, 0.35)' } : undefined}
+              className="btn-secondary px-8 py-3.5 text-sm"
             >
               Share how you use AI 💡
             </motion.button>
