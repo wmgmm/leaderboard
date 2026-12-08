@@ -526,7 +526,7 @@
    {
     "html_id": "interview-me",
     "label": "",
-    "text": "I need [a short bio for the staff intranet]. Ask me five questions, one at a time, and wait for each answer. Then write it using only what I told you."
+    "text": "I need [a short bio for the staff intranet]. Ask me five clarifying questions, one at a time, and wait for each answer. Then write it using only what I told you."
    }
   ],
   "tip": "Try: \"a job description\", \"a case study for our newsletter\", \"a handover note for my cover\".",
@@ -1161,7 +1161,7 @@
    "managing my time better",
    "speaking up more in meetings"
   ],
-  "note": "Keep it about you. Leave out colleagues' names and details.",
+  "note": "",
   "upload": null,
   "emoji": "🧭"
  },
@@ -2292,6 +2292,33 @@
   "emoji": "⚙️"
  },
  {
+  "id": "x56",
+  "title": "Interview Me, Then Write My Prompt",
+  "category": "Learning about AI",
+  "application": "",
+  "prompts": [
+   {
+    "html_id": "x56",
+    "label": "",
+    "text": "I want a prompt for [writing a monthly update for my team]. Before you write it, ask me five clarifying questions, one at a time, and wait for each answer. Then write the prompt, using only what I told you."
+   }
+  ],
+  "tip": "",
+  "ready": true,
+  "why_not": "",
+  "turns": "single",
+  "source": "Matt, 8 Dec 2026",
+  "about": "Answer five questions and get a prompt written around your answers.",
+  "examples": [
+   "summarising committee papers",
+   "replying to complaints",
+   "planning a team away day"
+  ],
+  "note": "Copy the prompt it writes into a new chat to use it.",
+  "upload": null,
+  "emoji": "🎧"
+ },
+ {
   "id": "p60",
   "title": "Score My Draft Like a Panel",
   "category": "Review and improve your work",
@@ -2359,14 +2386,14 @@
  },
  {
   "id": "x15",
-  "title": "Build a Tiny Tool",
+  "title": "Vibe Coding: Build a Tool",
   "category": "Spreadsheets, data and code",
   "application": "",
   "prompts": [
    {
     "html_id": "x15",
     "label": "",
-    "text": "Build a single-file web page that [works out the number of working days between two dates]. I'm not a developer: give me the complete code and tell me exactly how to save and open it."
+    "text": "Build a single-file web page that [asks five yes/no questions and tells me which route an application should take]. I'm not a developer: give me the complete code and tell me exactly how to save and open it."
    }
   ],
   "tip": "",
@@ -2374,14 +2401,17 @@
   "why_not": "",
   "turns": "single",
   "source": "sprint 21",
-  "about": "No code needed. Describe it, AI builds it.",
+  "about": "Describe a small tool and AI builds it. No coding needed.",
   "examples": [
-   "splits the bill for a team lunch",
-   "counts the words in text I paste",
-   "picks at random who chairs the meeting"
+   "checks if a request needs manager approval",
+   "works out which form someone needs",
+   "scores a risk as low, medium or high"
   ],
-  "note": "Save the code as a file ending .html, then double-click it.",
-  "upload": null,
+  "note": "Save the code as a file ending .html, then double-click it. Test it against the policy before anyone relies on it.",
+  "upload": {
+   "icon": "file",
+   "text": "Upload the policy or guidance first"
+  },
   "emoji": "🌐"
  },
  {
@@ -2964,5 +2994,86 @@
   "upload": null,
   "community": true,
   "emoji": "🌳"
+ },
+ {
+  "id": "x53",
+  "title": "Symptom Diary",
+  "category": "Just for you",
+  "application": "",
+  "prompts": [
+   {
+    "html_id": "x53",
+    "label": "",
+    "text": "Create a daily symptom diary for [headaches]. Columns: Date, Severity (1-10), Possible Triggers, Medication, Notes. Tell me which patterns to share with my GP."
+   }
+  ],
+  "tip": "",
+  "ready": true,
+  "why_not": "",
+  "turns": "single",
+  "source": "sprint 50",
+  "about": "Spot patterns for your GP.",
+  "examples": [
+   "poor sleep",
+   "hay fever",
+   "back pain"
+  ],
+  "note": "A template to fill in yourself. Not a substitute for a clinician.",
+  "upload": null,
+  "emoji": "📓"
+ },
+ {
+  "id": "x54",
+  "title": "Desk Worker Wellness",
+  "category": "Just for you",
+  "application": "",
+  "prompts": [
+   {
+    "html_id": "x54",
+    "label": "",
+    "text": "Create a wellness plan for [a desk worker]. Include 3 ergonomic checks, a 5-minute chair yoga routine and 3 healthy snack ideas for energy."
+   }
+  ],
+  "tip": "",
+  "ready": true,
+  "why_not": "",
+  "turns": "single",
+  "source": "sprint 16",
+  "about": "Get a simple wellness plan for a day at your desk.",
+  "examples": [
+   "a home worker",
+   "a call-centre worker",
+   "someone at a standing desk"
+  ],
+  "note": "",
+  "upload": null,
+  "emoji": "🪑"
+ },
+ {
+  "id": "x55",
+  "title": "Home Workout",
+  "category": "Just for you",
+  "application": "",
+  "prompts": [
+   {
+    "html_id": "x55",
+    "label": "",
+    "text": "Design a 30-minute home workout routine for [building strength with a pair of dumbbells]. Include warm-up and cool-down."
+   }
+  ],
+  "tip": "",
+  "ready": true,
+  "why_not": "",
+  "turns": "single",
+  "source": "sprint 48",
+  "about": "Get a 30-minute workout for the kit you have at home.",
+  "examples": [
+   "flexibility with no equipment",
+   "cardio with a skipping rope",
+   "a stronger back with a resistance band"
+  ],
+  "note": "Check with your GP first if you have a health condition.",
+  "upload": null,
+  "emoji": "🏋️"
  }
 ]

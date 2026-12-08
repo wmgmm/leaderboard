@@ -130,6 +130,8 @@ REVIEW_2026_12_08 = {
                            ' Group them into themes with a count for each. Then give three ideas we could act on this month.')],
     'bank-criteria': [('text', ' Show the weights as percentages adding up to 100.',
                        ' Show the weights as percentages adding up to 100. Then show me how to score two suppliers with it.')],
+    # Matt, 8 Dec 2026: say "clarifying questions".
+    'interview-me': [('text', 'Ask me five questions,', 'Ask me five clarifying questions,')],
     'bank-raid': [('text', 'into a project log table: ', 'into a risk table: '),
                   ('text', ' Columns: Type (Risk, Assumption, Issue or Dependency), Description, Trigger, Mitigation, Owner.',
                    ' Columns: What could go wrong, How likely, What we would do about it, Who owns it.')],

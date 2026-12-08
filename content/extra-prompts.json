@@ -172,15 +172,19 @@
   "id": "x15",
   "category": "Spreadsheets, data and code",
   "source": "sprint 21",
-  "title": "Build a Tiny Tool",
-  "text": "Build a single-file web page that [works out the number of working days between two dates]. I'm not a developer: give me the complete code and tell me exactly how to save and open it.",
-  "about": "No code needed. Describe it, AI builds it.",
+  "title": "Vibe Coding: Build a Tool",
+  "text": "Build a single-file web page that [asks five yes/no questions and tells me which route an application should take]. I'm not a developer: give me the complete code and tell me exactly how to save and open it.",
+  "about": "Describe a small tool and AI builds it. No coding needed.",
   "try": [
-   "splits the bill for a team lunch",
-   "counts the words in text I paste",
-   "picks at random who chairs the meeting"
+   "checks if a request needs manager approval",
+   "works out which form someone needs",
+   "scores a risk as low, medium or high"
   ],
-  "note": "Save the code as a file ending .html, then double-click it."
+  "note": "Save the code as a file ending .html, then double-click it. Test it against the policy before anyone relies on it.",
+  "upload": {
+   "icon": "file",
+   "text": "Upload the policy or guidance first"
+  }
  },
  {
   "id": "x16",
@@ -307,8 +311,7 @@
    "preparing for a promotion interview",
    "managing my time better",
    "speaking up more in meetings"
-  ],
-  "note": "Keep it about you. Leave out colleagues' names and details."
+  ]
  },
  {
   "id": "x25",
@@ -732,5 +735,60 @@
   "bold": [
    "Use my words:"
   ]
+ },
+ {
+  "id": "x53",
+  "category": "Just for you",
+  "source": "sprint 50",
+  "title": "Symptom Diary",
+  "text": "Create a daily symptom diary for [headaches]. Columns: Date, Severity (1-10), Possible Triggers, Medication, Notes. Tell me which patterns to share with my GP.",
+  "about": "Spot patterns for your GP.",
+  "try": [
+   "poor sleep",
+   "hay fever",
+   "back pain"
+  ],
+  "note": "A template to fill in yourself. Not a substitute for a clinician."
+ },
+ {
+  "id": "x54",
+  "category": "Just for you",
+  "source": "sprint 16",
+  "title": "Desk Worker Wellness",
+  "text": "Create a wellness plan for [a desk worker]. Include 3 ergonomic checks, a 5-minute chair yoga routine and 3 healthy snack ideas for energy.",
+  "about": "Get a simple wellness plan for a day at your desk.",
+  "try": [
+   "a home worker",
+   "a call-centre worker",
+   "someone at a standing desk"
+  ]
+ },
+ {
+  "id": "x55",
+  "category": "Just for you",
+  "source": "sprint 48",
+  "title": "Home Workout",
+  "text": "Design a 30-minute home workout routine for [building strength with a pair of dumbbells]. Include warm-up and cool-down.",
+  "about": "Get a 30-minute workout for the kit you have at home.",
+  "try": [
+   "flexibility with no equipment",
+   "cardio with a skipping rope",
+   "a stronger back with a resistance band"
+  ],
+  "note": "Check with your GP first if you have a health condition."
+ },
+ {
+  "id": "x56",
+  "category": "Learning about AI",
+  "source": "Matt, 8 Dec 2026",
+  "title": "Interview Me, Then Write My Prompt",
+  "text": "I want a prompt for [writing a monthly update for my team]. Before you write it, ask me five clarifying questions, one at a time, and wait for each answer. Then write the prompt, using only what I told you.",
+  "about": "Answer five questions and get a prompt written around your answers.",
+  "try": [
+   "summarising committee papers",
+   "replying to complaints",
+   "planning a team away day"
+  ],
+  "note": "Copy the prompt it writes into a new chat to use it."
  }
 ]
