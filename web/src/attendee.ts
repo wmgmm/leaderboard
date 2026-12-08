@@ -65,7 +65,7 @@ function showSession(session: SessionInfo, prompts: Prompt[], mine: Record<strin
     const done = inSession.filter((id) => state.votes[id]).length;
     progress.textContent = done === inSession.length
       ? `All ${done} rated. The chart thanks you.`
-      : `You have rated ${done} of ${inSession.length}.`;
+      : `You have voted on ${done} of ${inSession.length}.`;
   };
 
   const copilot = el('a', { class: 'copilot-card', href: 'https://m365copilot.com/', target: '_blank', rel: 'noopener' },

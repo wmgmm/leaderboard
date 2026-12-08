@@ -17,6 +17,10 @@ export function ShareCard({ standalone = false }: { standalone?: boolean }) {
   // Opened from the first screen there is no sprint to go back to, and no clock to mention.
   const fromHome = useAppStore(s => s.shareFromHome);
   const closeShare = useAppStore(s => s.closeShare);
+  // After a sprint, say why the cards have stopped: the clock ran out, or that was all of them.
+  const timeUp = useAppStore(s => s.timed && s.timerSeconds === 0);
+  const dealt = useAppStore(s => s.shuffledCases.length);
+  const afterSprint = !fromHome && !standalone;
   const [purpose, setPurpose] = useState('');
   const [prompt, setPrompt] = useState('');
   const [problem, setProblem] = useState('');
@@ -60,7 +64,7 @@ export function ShareCard({ standalone = false }: { standalone?: boolean }) {
           <p className="text-4xl mb-3" aria-hidden="true">🎉</p>
           <h2 className="text-xl md:text-3xl font-bold mb-1.5" style={{ color: 'var(--text-primary)' }}>Thank you</h2>
           <p className="text-sm md:text-base mb-6" style={{ color: 'var(--text-secondary)' }}>
-            Other staff will see your answer once a facilitator has approved it.
+            We check it first, then other staff can see it and vote on it.
           </p>
           <button type="button" onClick={() => setThanked(false)} className="btn-secondary px-6 py-3 text-sm md:text-base">
             Add another
@@ -85,7 +89,7 @@ export function ShareCard({ standalone = false }: { standalone?: boolean }) {
       className="flex flex-col min-h-screen"
       style={{ background: 'var(--bg-page)' }}
     >
-      {!fromHome && !standalone && <GlassHeader />}
+      {afterSprint && <GlassHeader timer={false} />}
 
       {/* With no top bar above it (opened from the first screen, or the page on its own) the
           form starts near the top on a phone, so Submit stays above the keyboard. */}
@@ -101,8 +105,13 @@ export function ShareCard({ standalone = false }: { standalone?: boolean }) {
               The Community Approach to AI
             </p>
           )}
+          {afterSprint && (
+            <p className="text-sm md:text-base font-semibold mb-2" style={{ color: 'var(--apple-blue-dark)' }}>
+              {timeUp ? "Time's up." : `That's all ${dealt}.`} One last thing (optional)
+            </p>
+          )}
           <h2 className="text-xl md:text-3xl font-bold mb-1.5 leading-tight" style={{ color: 'var(--text-primary)', textWrap: 'balance' }}>
-            Tell us how you use AI 💡
+            Share how you use AI 💡
           </h2>
           <p id="share-help" className="text-sm md:text-base mb-5" style={{ color: 'var(--text-secondary)' }}>
             There is no wrong answer. Add what you use AI for and help other staff get ideas!
@@ -116,7 +125,7 @@ export function ShareCard({ standalone = false }: { standalone?: boolean }) {
             id="share-purpose" type="text" autoComplete="off" autoFocus
             value={purpose} maxLength={COMMUNITY_LIMITS.purposeMax}
             onChange={e => { setPurpose(e.target.value); setProblem(''); }}
-            placeholder="e.g. Turning my meeting notes into actions"
+            placeholder="e.g. Tidying meeting notes"
             aria-invalid={problem ? true : undefined} aria-describedby="share-help share-problem"
             className="w-full rounded-xl px-4 py-3 md:px-6 text-base md:text-lg mb-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0071e3]" style={field}
           />
@@ -134,17 +143,17 @@ export function ShareCard({ standalone = false }: { standalone?: boolean }) {
           />
 
           <p className="text-xs mb-3" style={{ color: 'var(--text-secondary)' }}>
-            It appears once a facilitator has approved it. No names or anything sensitive.
+            We check it first, then other staff can see it and vote on it. It is anonymous. Leave out names and anything sensitive.
           </p>
           <p id="share-problem" role="alert" className="text-sm mb-3 min-h-[1.25rem]" style={{ color: 'var(--apple-red-text)' }}>{problem}</p>
 
           <div className="flex gap-3">
             <button type="submit" disabled={sending} className="btn-primary px-6 py-3 text-sm md:text-base flex-1">
-              {sending ? 'Sending...' : 'Submit'}
+              {sending ? 'Sending...' : 'Share it'}
             </button>
             {!standalone && (
               <button type="button" onClick={fromHome ? () => closeShare(false) : () => finishSprint(false)} className="btn-secondary px-6 py-3 text-sm md:text-base">
-                {fromHome ? 'Back' : 'See results'}
+                {fromHome ? 'Back' : 'Skip to my list'}
               </button>
             )}
           </div>

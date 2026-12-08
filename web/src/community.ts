@@ -23,7 +23,7 @@ export function mountCommunity(root: HTMLElement) {
   let shown: CommunityItem[] = [];
 
   const purpose = el('input', { id: 'share-purpose', type: 'text', maxlength: String(COMMUNITY_LIMITS.purposeMax),
-    placeholder: 'e.g. Turning my meeting notes into actions', autocomplete: 'off' });
+    placeholder: 'e.g. Tidying meeting notes', autocomplete: 'off' });
   // No maxlength here: it would cut a pasted prompt short without a word. Too long is refused with a message.
   const prompt = el('textarea', { id: 'share-prompt', rows: '3',
     placeholder: 'Paste the prompt you use, if you have one' });
@@ -31,16 +31,16 @@ export function mountCommunity(root: HTMLElement) {
   const button = el('button', { class: 'btn-copy big', type: 'submit' }, 'Share it');
   const form = el('form', { class: 'share-form' },
     el('label', { for: 'share-purpose' }, 'What do you use AI for?'), purpose,
-    el('label', { for: 'share-prompt' }, 'Your prompt ', el('span', { class: 'optional' }, '(optional)')), prompt,
+    el('label', { for: 'share-prompt' }, 'The prompt you use ', el('span', { class: 'optional' }, '(optional)')), prompt,
     el('div', { class: 'action-bar' }, button,
-      el('span', { class: 'instruction-tip' }, 'It appears here once a facilitator has approved it. No names or anything sensitive.')),
+      el('span', { class: 'instruction-tip' }, 'We check it first, then other staff can see it and vote on it. It is anonymous. Leave out names and anything sensitive.')),
     status);
   const list = el('div', { class: 'community-list' });
 
   root.replaceChildren(
     el('div', { class: 'section-header' }, el('div', {},
       el('div', { class: 'eyebrow' }, 'Community prompts'),
-      el('h2', {}, 'Share one of yours'),
+      el('h2', {}, 'Share how you use AI'),
       // Matt, 10 Nov 2026: make it safe to have a go.
       el('p', { class: 'share-reassure' }, 'There is no wrong answer. A rough idea or a half-finished prompt is welcome.'))),
     form, list);
@@ -150,7 +150,7 @@ export function mountCommunity(root: HTMLElement) {
     const job = { t: 'share' as const, purpose: purpose.value, prompt: prompt.value };
     purpose.value = '';
     prompt.value = '';
-    status.textContent = 'Thank you. It will appear once a facilitator has approved it.';
+    status.textContent = 'Thank you. We check it first, then other staff can see it.';
     deliver(job).then((refused) => {
       if (refused) {
         // The server said no (too many this hour, say): give their words back with the reason.

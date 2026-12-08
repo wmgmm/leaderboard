@@ -7,6 +7,7 @@ import { copyText } from '../../../../web/src/api';
 import { ExportButton } from '../shared/ExportButton';
 import { PromptText } from '../shared/PromptText';
 import { CHART_URL, TRY_IT_URL } from '../../lib/session';
+import { SPRINT_CARDS } from '../../lib/constants';
 import { COMMUNITY_TAG_REST, COMMUNITY_TAG_SHORT } from '../../../../shared/types';
 
 export function SprintResults() {
@@ -50,14 +51,14 @@ export function SprintResults() {
         {/* Stats */}
         <div className="text-center mb-8">
           <h1 ref={heading} tabIndex={-1} className="text-3xl font-bold mb-1 outline-none" style={{ color: 'var(--text-primary)', letterSpacing: '-0.02em' }}>
-            Sprint complete!
+            Your list
           </h1>
           <p className="text-sm" style={{ color: 'var(--text-secondary)' }}>
-            You loved {savedCases.length} of {voted}. Your votes are on the chart.
+            You loved {savedCases.length} of the {voted} you have seen. Your votes count towards the room's chart.
           </p>
           {sharedInSprint && (
             <p role="status" className="text-sm font-semibold mt-2" style={{ color: '#1d7a3e' }}>
-              ✓ Thank you. Your answer will appear once a facilitator has approved it.
+              ✓ Thank you. We check it first, then other staff can see it.
             </p>
           )}
 
@@ -97,7 +98,7 @@ export function SprintResults() {
                     <p className="about">{uc.desc}</p>
                     {(uc.examples.length > 0 || uc.upload) && (
                       <p className="examples">
-                        <span className="examples-label">Try</span>
+                        <span className="examples-label">Or swap in</span>
                         {uc.examples.map(example => <span key={example} className="example">{example}</span>)}
                         {uc.upload && (
                           <span className="example upload">
@@ -132,18 +133,18 @@ export function SprintResults() {
               className="flex-1 rounded-full py-3 text-sm font-semibold transition-colors"
               style={{ background: 'rgba(0,0,0,0.06)', color: 'var(--text-primary)', border: '1px solid var(--border)' }}
             >
-              Sprint Again
+              See {SPRINT_CARDS} more
             </button>
           </div>
           <div className="flex flex-col gap-2">
             <a href={TRY_IT_URL} className="next-step">
               <span className="icon" aria-hidden="true">📋</span>
-              <span><span className="what">View all the prompts</span></span>
+              <span><span className="what">Browse all {useCases.length} prompts</span></span>
               <span className="go" aria-hidden="true">→</span>
             </a>
             <a href={CHART_URL} className="next-step">
               <span className="icon" aria-hidden="true">🏆</span>
-              <span><span className="what">See the live chart</span></span>
+              <span><span className="what">See how the room voted</span></span>
               <span className="go" aria-hidden="true">→</span>
             </a>
           </div>

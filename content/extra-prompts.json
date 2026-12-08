@@ -279,7 +279,7 @@
   "id": "x22",
   "category": "Learning about AI",
   "source": "Matt, 11 Nov 2026 (meta-prompting)",
-  "title": "Mark Your Own Work",
+  "title": "Make Copilot Check Its Answer",
   "text": "Check [your last answer]. List anything that was guessed, anything that could be out of date, and the one thing I should verify myself. Then give me a corrected version.",
   "about": "Get Copilot to check an answer for guesses and out-of-date facts.",
   "try": [

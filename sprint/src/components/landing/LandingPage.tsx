@@ -4,6 +4,11 @@ import { useAppStore } from '../../store/useAppStore';
 import { CATEGORIES } from '../../data/categories';
 import { useCases } from '../../data/useCases';
 import { TRY_IT_URL } from '../../lib/session';
+import { SPRINT_CARDS } from '../../lib/constants';
+
+// The page's own HTML already shows the title while the script loads, so the very first
+// screen appears as it is, with no fade: fading in would make the title blink.
+let firstScreen = true;
 
 export function LandingPage() {
   const { initSprint, setView, savedCases, syncVotes, openShare, justShared, hasSprinted, votes } = useAppStore();
@@ -11,11 +16,13 @@ export function LandingPage() {
   const returning = hasSprinted || Object.keys(votes).length > 0;
   const rated = useCases.filter(c => votes[c.id]).length;
   useEffect(() => { syncVotes(); }, [syncVotes]);
+  const appear = firstScreen ? false : undefined;
+  useEffect(() => { firstScreen = false; }, []);
 
   return (
     <motion.div
       key="landing"
-      initial={{ opacity: 0, y: 16 }}
+      initial={appear ?? { opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: -16 }}
       transition={{ duration: 0.4, ease: 'easeOut' }}
@@ -36,7 +43,7 @@ export function LandingPage() {
         </div>
 
         <motion.h1
-          initial={{ opacity: 0, y: 12 }}
+          initial={appear ?? { opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.1, duration: 0.5 }}
           className="text-5xl md:text-6xl font-bold mb-3"
@@ -53,8 +60,8 @@ export function LandingPage() {
           style={{ color: 'var(--text-secondary)' }}
         >
           {rated === 0
-            ? 'You will browse some prompts and just think "Could this be useful?"'
-            : `You've rated ${rated === useCases.length ? 'all ' + rated : rated + ' of ' + useCases.length}. Now please share a useful prompt that helped you!`}
+            ? `You'll see ${SPRINT_CARDS} short prompts, one at a time. For each, tap a face: would you use it?`
+            : `You've voted on ${rated === useCases.length ? 'all ' + rated : rated + ' of ' + useCases.length}. Got a prompt of your own? Share it.`}
         </motion.p>
 
         <motion.p
@@ -64,7 +71,9 @@ export function LandingPage() {
           className="text-sm max-w-sm lg:max-w-md mb-14"
           style={{ color: 'var(--text-tertiary)' }}
         >
-          Vote for prompts and share prompts that are useful. Your votes are anonymous.
+          {rated === 0
+            ? 'You have 5 minutes. At the end you get a list of the ones you loved, to try in Copilot. Votes are anonymous.'
+            : 'Your votes are anonymous.'}
         </motion.p>
 
         <motion.div
@@ -89,12 +98,13 @@ export function LandingPage() {
               className={`${returning ? 'btn-secondary' : 'btn-primary'} px-8 py-3.5 text-sm`}
               style={returning ? undefined : { boxShadow: '0 2px 12px rgba(0, 113, 227, 0.35)' }}
             >
-              Start 5-Minute Sprint
+              Start (5 minutes)
             </motion.button>
           </div>
 
-          {/* Share a prompt of their own straight away, without doing the sprint first */}
-          <div className="relative flex flex-col">
+          {/* Share a prompt of their own straight away, without doing the sprint first. Once they
+              have sprinted it comes first, so its arrow has clear space above it on a phone. */}
+          <div className={`relative flex flex-col ${returning ? 'order-first' : ''}`}>
             {returning && (
               <svg className="start-arrow" viewBox="0 0 24 32" aria-hidden="true">
                 <path d="M12 2v24M3 18l9 10 9-10" />
@@ -107,7 +117,7 @@ export function LandingPage() {
               className={`${returning ? 'btn-primary' : 'btn-secondary'} px-8 py-3.5 text-sm`}
               style={returning ? { boxShadow: '0 2px 12px rgba(0, 113, 227, 0.35)' } : undefined}
             >
-              Share a useful prompt 💡
+              Share how you use AI 💡
             </motion.button>
           </div>
 
@@ -118,7 +128,7 @@ export function LandingPage() {
               href={TRY_IT_URL}
               className="btn-secondary px-8 py-3.5 text-sm"
             >
-              View all the prompts
+              Browse all {useCases.length} prompts
             </motion.a>
           )}
 
@@ -135,7 +145,7 @@ export function LandingPage() {
         </motion.div>
 
         <p role="status" className="text-sm mt-4 min-h-[1.25rem]" style={{ color: 'var(--text-secondary)' }}>
-          {justShared ? 'Thank you. It will appear once a facilitator has approved it.' : ''}
+          {justShared ? 'Thank you. We check it first, then other staff can see it.' : ''}
         </p>
       </div>
 

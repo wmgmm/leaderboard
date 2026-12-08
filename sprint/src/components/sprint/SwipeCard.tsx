@@ -20,6 +20,9 @@ const TINT: Record<ReactionKind, string> = {
 };
 // The swipe and the arrow key that do the same as each face.
 const HOW: Record<ReactionKind, string> = { sad: '\u2190 swipe left', neutral: '\u2191 swipe up', happy: 'swipe right \u2192' };
+// In the sprint the faces answer "Would you use this prompt?": nobody has tried it yet, so
+// "Loved it" is the wrong tense here. The list page, where they have tried it, keeps its words.
+const ANSWER: Record<ReactionKind, string> = { sad: 'No', neutral: 'Maybe', happy: "Yes, I'd use it" };
 // On screen the faces sit in swipe order: left, up, right.
 const BUTTONS = (['sad', 'neutral', 'happy'] as ReactionKind[]).map(kind => FACES.find(f => f.kind === kind)!);
 
@@ -180,6 +183,12 @@ export function SwipeCard() {
           {toGo}
         </p>
       </div>
+      {/* Said once, on the first card: nothing else on a card explains the blue part. */}
+      {currentCardIndex === 0 && (
+        <p className="text-xs md:text-sm shrink-0 px-1 -mt-1.5" style={{ color: 'var(--text-secondary)' }}>
+          The blue <strong style={{ color: 'var(--apple-blue-dark)' }}>[bracket]</strong> is the part you would change.
+        </p>
+      )}
 
       {/* The card: as tall as the screen allows, up to a comfortable maximum */}
       <div className="relative w-full flex-1 min-h-0" style={{ maxHeight: '32rem' }}>
@@ -226,7 +235,8 @@ export function SwipeCard() {
                 className="text-xs font-semibold px-2.5 py-1 rounded-full whitespace-nowrap"
                 style={{ background: `${catColor}18`, color: 'var(--text-primary)', border: `1px solid ${catColor}66` }}
               >
-                {card.cat}
+                {/* Cards come in a random order, so "Start here" would read as an instruction */}
+                {card.cat === 'Start here' ? 'Good first prompt' : card.cat}
               </span>
               {card.community && (
                 <span
@@ -324,15 +334,17 @@ export function SwipeCard() {
             key={face.kind}
             whileTap={{ scale: 0.96 }}
             whileHover={{ y: -2 }}
-            onClick={() => commit(face.kind)}
-            aria-label={face.label}
+            // A mouse or finger press lets go of the button, so the next card does not open
+            // with one answer outlined as if already chosen. A key press keeps its place.
+            onClick={e => { if (e.detail > 0) e.currentTarget.blur(); commit(face.kind); }}
+            aria-label={ANSWER[face.kind]}
             className="flex flex-col md:flex-row items-center justify-center gap-1 md:gap-2.5 rounded-2xl px-1.5 md:px-3 py-2.5 md:py-3 transition-colors"
             style={{ background: 'var(--bg-card)', border: `2px solid ${TINT[face.kind]}`, color: 'var(--text-primary)', boxShadow: 'var(--shadow-card)' }}
           >
             <span className="text-2xl md:text-3xl leading-none" aria-hidden="true">{face.emoji}</span>
-            {/* On a phone the face sits above its label, so "Not for me" stays on one line */}
+            {/* On a phone the face sits above its label, so "Yes, I'd use it" stays on one line */}
             <span className="flex flex-col items-center md:items-start leading-tight">
-              <span className="text-sm md:text-base font-semibold whitespace-nowrap">{face.label}</span>
+              <span className="text-sm md:text-base font-semibold whitespace-nowrap">{ANSWER[face.kind]}</span>
               <span className="text-[11px] md:text-xs [@media(max-height:46em)]:hidden" style={{ color: 'var(--text-tertiary)' }} aria-hidden="true">
                 {HOW[face.kind]}
               </span>
