@@ -51,6 +51,8 @@ export interface CommunityItem {
   sad: number;
   /** True when the browser asking is the one that shared it. Nobody votes on their own. */
   mine?: boolean;
+  /** When it was shared (ISO). Sent to the facilitator page only, so nobody else can tell which session it came from. */
+  createdAt?: string;
 }
 
 export interface PromptText {

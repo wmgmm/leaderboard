@@ -179,15 +179,17 @@ export function createApp(db: Db, facilitatorKey: string, options: AppOptions = 
   // marked `mine`, so the page can say so instead of offering a vote. Nobody else's id is sent.
   // Matt, 11 Nov 2026: nothing is listed until a facilitator has approved it. `approved`
   // false gives the ones still waiting, which only the facilitator page may ask for.
-  async function communityList(asker = '', approved = true): Promise<CommunityItem[]> {
-    const rows = await db.query<{ id: number; purpose: string; prompt: string; mine: boolean; kind: ReactionKind | null; n: string | number }>(
-      `SELECT p.id, p.purpose, p.prompt, p.mine, v.kind, count(v.voter) AS n
-       FROM (SELECT id, purpose, prompt, (voter = $1) AS mine FROM community_prompts WHERE NOT is_hidden AND is_approved = $2 ORDER BY id DESC LIMIT ${COMMUNITY_LIST_MAX * 2}) p
+  // `dated` adds when each was shared: for the facilitator only.
+  async function communityList(asker = '', approved = true, dated = false): Promise<CommunityItem[]> {
+    const rows = await db.query<{ id: number; purpose: string; prompt: string; mine: boolean; created_at: string | Date; kind: ReactionKind | null; n: string | number }>(
+      `SELECT p.id, p.purpose, p.prompt, p.mine, p.created_at, v.kind, count(v.voter) AS n
+       FROM (SELECT id, purpose, prompt, created_at, (voter = $1) AS mine FROM community_prompts WHERE NOT is_hidden AND is_approved = $2 ORDER BY id DESC LIMIT ${COMMUNITY_LIST_MAX * 2}) p
        LEFT JOIN community_votes v ON v.prompt_id = p.id
-       GROUP BY p.id, p.purpose, p.prompt, p.mine, v.kind ORDER BY p.id DESC`, [asker, approved]);
+       GROUP BY p.id, p.purpose, p.prompt, p.mine, p.created_at, v.kind ORDER BY p.id DESC`, [asker, approved]);
     const items = new Map<number, CommunityItem>();
     for (const r of rows) {
-      const item = items.get(r.id) ?? { id: r.id, purpose: r.purpose, prompt: r.prompt, points: 0, happy: 0, neutral: 0, sad: 0, ...(r.mine ? { mine: true } : {}) };
+      const item = items.get(r.id) ?? { id: r.id, purpose: r.purpose, prompt: r.prompt, points: 0, happy: 0, neutral: 0, sad: 0, ...(r.mine ? { mine: true } : {}),
+        ...(dated ? { createdAt: new Date(r.created_at).toISOString() } : {}) };
       items.set(r.id, item);
       if (r.kind) {
         item[r.kind] = Number(r.n);
@@ -200,13 +202,15 @@ export function createApp(db: Db, facilitatorKey: string, options: AppOptions = 
 
   app.get('/api/community', async (c) => {
     const asker = c.req.header('x-voter') ?? '';
-    return c.json(await communityList(VOTER.test(asker) ? asker : ''));
+    // Only a request that offers a key is checked: a wrong key costs a pause, and ordinary pages offer none.
+    const dated = c.req.header('x-facilitator-key') !== undefined && (await isFacilitator(c));
+    return c.json(await communityList(VOTER.test(asker) ? asker : '', true, dated));
   });
 
   // What has been sent in and is waiting for a yes or a no.
   app.get('/api/community/waiting', async (c) => {
     if (!(await isFacilitator(c))) return c.json({ error: 'Facilitator key needed' }, 401);
-    return c.json(await communityList('', false));
+    return c.json(await communityList('', false, true));
   });
 
   app.post('/api/community/:id/approve', async (c) => {

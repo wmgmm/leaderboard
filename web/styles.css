@@ -222,6 +222,12 @@ details.idea-only[open] summary::after { content: 'Close'; }
 .facilitator-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--apple-border); }
 .facilitator-text { min-width: 0; overflow-wrap: anywhere; }
 .facilitator-text p { margin: 4px 0 0; font-size: 14px; white-space: pre-wrap; }
+.facilitator-daycard { margin-top: 16px; padding: 14px 18px 2px; border: 1px solid var(--apple-border); border-radius: 14px; }
+.facilitator-daycard .facilitator-row:last-child { border-bottom: none; }
+.facilitator-day { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding-bottom: 12px; border-bottom: 1px solid var(--apple-border); font-size: 14px; }
+.facilitator-day h3 { margin: 0; font-size: 17px; font-variant-numeric: tabular-nums; }
+.facilitator-day .btn-copy { margin-left: auto; }
+.waiting-tag { display: inline-block; margin-right: 8px; padding: 2px 8px; border-radius: 980px; background: #fff3cd; color: #6b4e00; font-size: 12px; font-weight: 600; }
 .facilitator-bulk { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 18px; font-size: 15px; }
 .btn-copy.danger { background: #d70015; box-shadow: none; flex-shrink: 0; }
 .btn-copy.danger:hover { background: #b00012; }

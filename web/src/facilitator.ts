@@ -1,6 +1,6 @@
 import { API } from '../../shared/client';
 import type { CommunityItem } from '../../shared/types';
-import { el } from './api';
+import { copyText, el } from './api';
 import { FACES } from './faces';
 
 // The facilitator's page: approve or turn down a community prompt, take one down, undo a
@@ -31,6 +31,48 @@ async function call<T>(path: string, method = 'GET', body?: unknown): Promise<T>
     throw new Error((problem && problem.error) || 'The vote server did not answer. Try again in a moment.');
   }
   return res.status === 204 ? (undefined as T) : res.json();
+}
+
+const DAY = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/London', day: '2-digit', month: '2-digit', year: 'numeric' });
+/** The UK day it was shared, as 08/12/2026, or '' if the server sent no date. */
+function dayOf(item: CommunityItem): string {
+  const at = Date.parse(item.createdAt || '');
+  return Number.isNaN(at) ? '' : DAY.format(at);
+}
+
+/** An entry on this page: `waiting` until it has been approved. */
+type Entry = CommunityItem & { waiting?: boolean };
+
+/**
+ * One card per day, newest day first, so it is plain which session an entry came from.
+ * In a day the waiting ones sit on top, then the approved, each oldest first. Every entry is
+ * shown as it was sent in. Each card has a button that copies its uses and prompts as text.
+ */
+function byDay(items: Entry[], row: (item: Entry) => HTMLElement): HTMLElement[] {
+  const days = new Map<string, Entry[]>();
+  const at = (i: Entry) => Date.parse(i.createdAt || '') || 0;
+  for (const item of [...items].sort((a, b) => (at(b) - at(a)) || b.id - a.id)) {
+    const day = dayOf(item);
+    days.set(day, [...(days.get(day) ?? []), item]);
+  }
+  const out: HTMLElement[] = [];
+  days.forEach((list, day) => {
+    list.sort((a, b) => (Number(!!b.waiting) - Number(!!a.waiting)) || a.id - b.id);
+    const waiting = list.filter((i) => i.waiting).length;
+    const copy = el('button', { type: 'button', class: 'btn-copy' }, 'Copy this day');
+    copy.addEventListener('click', async () => {
+      const text = [day || 'Date not known', ...list.map((i) => `Use: ${i.purpose}${i.prompt ? `\nPrompt: ${i.prompt}` : ''}`)].join('\n\n') + '\n';
+      copy.textContent = (await copyText(text)) ? `Copied ${list.length}` : 'Could not copy';
+      setTimeout(() => { copy.textContent = 'Copy this day'; }, 1800);
+    });
+    out.push(el('div', { class: 'facilitator-daycard' },
+      el('div', { class: 'facilitator-day' },
+        el('h3', {}, day || 'Date not known'),
+        el('span', { class: 'muted' }, `${waiting} waiting, ${list.length - waiting} showing`),
+        copy),
+      ...list.map(row)));
+  });
+  return out;
 }
 
 /**
@@ -90,7 +132,6 @@ function showTools() {
   const say = (text: string) => { said.textContent = text; said.scrollIntoView({ block: 'center' }); };
   const report = (text: string) => { say(text); refresh(); };
   const list = el('div', {});
-  const waitingList = el('div', {});
   const minutesBox = (id: string) => el('input', { type: 'number', id, min: '1', max: '1440', value: '15', class: 'minutes' });
   const minutesOf = (box: HTMLInputElement) => Math.min(1440, Math.max(1, Math.round(Number(box.value) || 15)));
 
@@ -103,31 +144,30 @@ function showTools() {
   }, report);
 
   // Nothing an attendee shares is shown to anyone until it is approved here.
-  async function refreshWaiting() {
-    let items: CommunityItem[];
-    try { items = await call<CommunityItem[]>('/api/community/waiting'); } catch { return; } // keep what is showing
-    if (!items.length) {
-      waitingList.replaceChildren(el('p', { class: 'muted' }, 'Nothing is waiting.'));
-      return;
-    }
-    // Oldest first, so a new arrival goes to the bottom and nothing moves under the mouse.
-    items.sort((a, b) => a.id - b.id);
-    waitingList.replaceChildren(...items.map((item) => {
-      const approve = el('button', { type: 'button', class: 'btn-copy' }, 'Approve');
-      approve.addEventListener('click', async () => {
-        approve.disabled = true;
-        try {
-          await call(`/api/community/${item.id}/approve`, 'POST');
-          report(`Approved: "${item.purpose}". It is now on the pages.`);
-        } catch (err) { approve.disabled = false; report((err as Error).message); }
-      });
+  const row = (item: Entry) => {
+    if (!item.waiting) {
       return el('div', { class: 'facilitator-row' },
         el('div', { class: 'facilitator-text' },
           el('strong', {}, item.purpose),
-          item.prompt ? el('p', { class: 'muted' }, item.prompt) : ''),
-        approve, remove(item));
-    }));
-  }
+          item.prompt ? el('p', { class: 'muted' }, item.prompt) : '',
+          el('p', { class: 'tally' }, FACES.map((f) => `${f.emoji} ${item[f.kind]}`).join('  '))),
+        remove(item));
+    }
+    const approve = el('button', { type: 'button', class: 'btn-copy' }, 'Approve');
+    approve.addEventListener('click', async () => {
+      approve.disabled = true;
+      try {
+        await call(`/api/community/${item.id}/approve`, 'POST');
+        report(`Approved: "${item.purpose}". It is now on the pages.`);
+      } catch (err) { approve.disabled = false; report((err as Error).message); }
+    });
+    return el('div', { class: 'facilitator-row' },
+      el('div', { class: 'facilitator-text' },
+        el('span', { class: 'waiting-tag' }, 'Waiting'),
+        el('strong', {}, item.purpose),
+        item.prompt ? el('p', { class: 'muted' }, item.prompt) : ''),
+      approve, remove(item));
+  };
 
   // The whole database as one file, saved by the browser. Nothing in it is personal.
   const backup = el('button', { type: 'button', class: 'btn-copy' }, 'Download backup');
@@ -147,31 +187,30 @@ function showTools() {
   });
 
   async function refresh() {
-    refreshWaiting();
-    let items: CommunityItem[] = [];
-    try { items = await fetch(API + '/api/community').then((r) => r.json()); } catch { /* shown as none */ }
-    if (!items.length) {
-      list.replaceChildren(el('p', { class: 'muted' }, 'No community prompts are showing.'));
+    let waiting: CommunityItem[];
+    let showing: CommunityItem[];
+    try {
+      // Both with the passphrase, so the dates come too.
+      [waiting, showing] = await Promise.all([call<CommunityItem[]>('/api/community/waiting'), call<CommunityItem[]>('/api/community')]);
+    } catch {
+      // Keep what is showing; say so only if there is nothing yet.
+      if (!list.childElementCount) list.replaceChildren(el('p', { class: 'muted' }, 'The vote server did not answer. Trying again shortly.'));
       return;
     }
-    list.replaceChildren(...items.map((item) => el('div', { class: 'facilitator-row' },
-      el('div', { class: 'facilitator-text' },
-        el('strong', {}, item.purpose),
-        item.prompt ? el('p', { class: 'muted' }, item.prompt) : '',
-        el('p', { class: 'tally' }, FACES.map((f) => `${f.emoji} ${item[f.kind]}`).join('  '))),
-      remove(item))));
+    const items: Entry[] = [...waiting.map((i) => ({ ...i, waiting: true })), ...showing];
+    if (!items.length) {
+      list.replaceChildren(el('p', { class: 'muted' }, 'No community prompts yet.'));
+      return;
+    }
+    list.replaceChildren(...byDay(items, row));
   }
 
   main.replaceChildren(
     el('section', { class: 'section-card' },
       el('div', { class: 'eyebrow' }, 'Community prompts'),
-      el('h2', {}, 'Waiting for your approval'),
-      el('p', { class: 'muted' }, 'Nobody else sees these until you approve them. Removing is for good: the words are wiped.'),
-      said, waitingList),
-    el('section', { class: 'section-card' },
-      el('div', { class: 'eyebrow' }, 'Community prompts'),
-      el('h2', {}, 'Take something down'),
-      el('p', { class: 'muted' }, 'These are approved and showing. Removing is for good: the entry leaves every page and its words are wiped. Page viewers see it go within 20 seconds.'),
+      el('h2', {}, 'Approve or take down, by day'),
+      el('p', { class: 'muted' }, 'Every entry as it was sent in, newest day first. Waiting ones are at the top of their day: nobody else sees them until you approve. Removing is for good: the entry leaves every page and its words are wiped. Page viewers see it go within 20 seconds.'),
+      said,
       list,
       el('div', { class: 'facilitator-bulk' },
         el('label', { for: 'flood-minutes' }, 'A flood? Remove everything added in the last'), floodMinutes, el('span', {}, 'minutes'),

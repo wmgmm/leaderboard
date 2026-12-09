@@ -50,6 +50,21 @@ describe('community prompts', () => {
     expect(await list()).toEqual([]);
   });
 
+  it('gives the date shared to the facilitator only', async () => {
+    const { id } = (await (await submit('voter-date', 'Checking a date')).json()) as { id: number };
+    const stamp = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}/;
+    expect((await waiting())[0].createdAt).toMatch(stamp);
+    await approve(id);
+    expect((await list())[0]).not.toHaveProperty('createdAt');
+    const wrong = (await (await app.request('/api/community', { headers: { 'x-facilitator-key': 'wrong' } })).json()) as CommunityItem[];
+    expect(wrong[0]).not.toHaveProperty('createdAt');
+    const mine = (await (await app.request('/api/community', { headers: { 'x-facilitator-key': KEY } })).json()) as CommunityItem[];
+    expect(mine[0].createdAt).toMatch(stamp);
+    expect(Math.abs(Date.now() - Date.parse(mine[0].createdAt!))).toBeLessThan(60000);
+    await app.request(`/api/community/${id}`, { method: 'DELETE', headers: { 'x-facilitator-key': KEY } });
+    expect(await list()).toEqual([]);
+  });
+
   it('lists an approved prompt, and the prompt text is optional', async () => {
     expect((await share('voter-aaaa', '  Tidying   meeting notes ', 'Turn these notes into actions: [notes]')).status).toBe(201);
     expect((await share('voter-bbbb', 'Planning my week')).status).toBe(201);
