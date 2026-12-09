@@ -774,6 +774,37 @@
   "emoji": "✨"
  },
  {
+  "id": "x57",
+  "title": "Chase-Up Email from a Spreadsheet",
+  "category": "Write and rewrite",
+  "application": "",
+  "prompts": [
+   {
+    "html_id": "x57",
+    "label": "",
+    "text": "From [the spreadsheet of open requests I've uploaded], pick out the items that are overdue or have not moved, and say how you decided. If you cannot tell, say so. Then draft one polite email to the staff who own them. List the items in a short table with the owner of each, ask what is holding each one up and when it will be finished. Keep the email friendly and under 150 words, not counting the table."
+   }
+  ],
+  "tip": "",
+  "ready": true,
+  "why_not": "",
+  "turns": "single",
+  "source": "community, 8 Dec 2026 session",
+  "about": "Turn a list of overdue items into a polite email asking what is holding them up.",
+  "examples": [
+   "the action log I've uploaded",
+   "the list of open orders I've uploaded",
+   "the training tracker I've uploaded"
+  ],
+  "note": "Remove anything confidential first. Check the list of items against the spreadsheet before you send.",
+  "upload": {
+   "icon": "sheet",
+   "text": "Upload your Excel file first"
+  },
+  "community": true,
+  "emoji": "🔔"
+ },
+ {
   "id": "p21",
   "title": "Pre-mortem: Why Might It Fail?",
   "category": "Think it through",
@@ -1465,6 +1496,34 @@
   "emoji": "🗄️"
  },
  {
+  "id": "x59",
+  "title": "What Does This Acronym Mean?",
+  "category": "Learn and explain",
+  "application": "",
+  "prompts": [
+   {
+    "html_id": "x59",
+    "label": "",
+    "text": "What does [RAG in a project update] most likely stand for? Give the most likely meaning first with a one-line explanation, then up to three other possibilities. Say how sure you are, and give one question I could ask to check."
+   }
+  ],
+  "tip": "",
+  "ready": true,
+  "why_not": "",
+  "turns": "single",
+  "source": "community, 8 Dec 2026 session",
+  "about": "Decode an acronym from the setting you heard it in.",
+  "examples": [
+   "KPI in a team meeting",
+   "DPIA in an email about a new system",
+   "SLA in a supplier contract"
+  ],
+  "note": "Acronyms are local. Check with a colleague before you rely on it.",
+  "upload": null,
+  "community": true,
+  "emoji": "🔤"
+ },
+ {
   "id": "p37",
   "title": "Instant Checklist",
   "category": "Organise information",
@@ -1992,6 +2051,36 @@
   "emoji": "🔗"
  },
  {
+  "id": "x60",
+  "title": "Minutes from Agenda and Notes",
+  "category": "Organise information",
+  "application": "",
+  "prompts": [
+   {
+    "html_id": "x60",
+    "label": "",
+    "text": "Using [the agenda and my meeting notes I've uploaded], draft clear, neutral minutes. Follow the agenda order, with a heading for each item. Under each, give the main points, any decision, and each action with its owner and deadline. Write \"Not stated\" for any gap. Add nothing that is not in what I've uploaded. Finish with a short list of anything I need to check or confirm."
+   }
+  ],
+  "tip": "",
+  "ready": true,
+  "why_not": "",
+  "turns": "single",
+  "source": "community, 8 Dec 2026 session",
+  "about": "Upload the agenda and your notes and get minutes in agenda order, with a list of gaps to check.",
+  "examples": [
+   "the agenda and transcript I've uploaded",
+   "the agenda, my notes and last month's minutes I've uploaded"
+  ],
+  "note": "Check you are allowed to upload them. Check names, decisions and dates before you send.",
+  "upload": {
+   "icon": "file",
+   "text": "Upload the agenda and notes first"
+  },
+  "community": true,
+  "emoji": "✍️"
+ },
+ {
   "id": "p54",
   "title": "Briefing with Sources",
   "category": "Learning about AI",
@@ -2317,6 +2406,37 @@
   "note": "Copy the prompt it writes into a new chat to use it.",
   "upload": null,
   "emoji": "🎧"
+ },
+ {
+  "id": "x58",
+  "title": "Stick to My Documents",
+  "category": "Learning about AI",
+  "application": "",
+  "prompts": [
+   {
+    "html_id": "x58",
+    "label": "",
+    "text": "Read [the documents I've uploaded] in full. For the rest of this chat, answer only from them. With each answer, name the document and the section or page it comes from. If the answer is not there, say \"Not in the documents\" and do not guess. To start, list each document with one line on what it covers."
+   }
+  ],
+  "tip": "",
+  "ready": true,
+  "why_not": "",
+  "turns": "single",
+  "source": "community, 8 Dec 2026 session",
+  "about": "Make Copilot answer only from your documents, and say so when the answer is not there.",
+  "examples": [
+   "the policy and its guidance notes I've uploaded",
+   "the three reports I've uploaded",
+   "the contract and its schedules I've uploaded"
+  ],
+  "note": "Check you are allowed to upload them. It can still slip, so check its answers against the documents.",
+  "upload": {
+   "icon": "file",
+   "text": "Upload the documents first"
+  },
+  "community": true,
+  "emoji": "📎"
  },
  {
   "id": "p60",
